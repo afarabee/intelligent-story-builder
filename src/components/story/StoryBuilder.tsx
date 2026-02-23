@@ -46,6 +46,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { generateMockChatResponse } from "@/lib/mockChatService";
 import { ComparePanel } from "./ComparePanel";
 import { RunEvaluationCard } from "./RunEvaluationCard";
+import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
 import { DoRStatusCard } from "./DoRStatusCard";
 import { GeneratingOverlay } from "./GeneratingOverlay";
@@ -1550,83 +1551,6 @@ export function StoryBuilder({
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Label>Acceptance Criteria</Label>
-                    {dirtyCriteria && (
-                      <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
-                        ⚠️
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={regenerateCriteria}
-                      className="gap-1 text-xs"
-                      title="Refresh acceptance criteria based on current Title & Description"
-                      disabled={isGenerating}
-                    >
-                      <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
-                      Regenerate Criteria
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setStory(prev => ({ 
-                        ...prev, 
-                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
-                      }))}
-                      className="gap-1 text-xs"
-                    >
-                      <Plus className="h-3 w-3" />
-                      Add Criterion
-                    </Button>
-                  </div>
-                </div>
-                <div className="space-y-2 mt-2">
-                  {story.acceptanceCriteria.map((criterion, index) => (
-                      <div key={index} className="flex items-start gap-2">
-                        <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
-                        <Textarea
-                          value={criterion}
-                          onChange={(e) => {
-                            const newCriteria = [...story.acceptanceCriteria];
-                            newCriteria[index] = e.target.value;
-                            setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                          }}
-                          placeholder="Enter acceptance criterion..."
-                          className={cn(
-                            "text-sm flex-1 min-h-[2.5rem] resize-none",
-                            highlightedContent?.field === 'acceptance-criteria' && 
-                            highlightedContent?.index === index && 
-                            "text-highlight-applied"
-                          )}
-                          rows={2}
-                        />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                        }}
-                        className="p-1 h-8 w-8"
-                      >
-                        <Minus className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  ))}
-                  {story.acceptanceCriteria.length === 0 && (
-                    <p className="text-sm text-muted-foreground italic">
-                      No acceptance criteria. Click "Add Criterion" to add one.
-                    </p>
-                  )}
-                </div>
-              </div>
-
               <div className="flex items-center justify-between">
                 <div>
                   <Label htmlFor="story-points">Story Points</Label>
@@ -1659,10 +1583,103 @@ export function StoryBuilder({
             </CardContent>
           </Card>
 
-          {/* Show eval for the active run being edited */}
-          {runs.find(r => r.model_id === activeModelId)?.eval && (
-            <RunEvaluationCard evalResult={runs.find(r => r.model_id === activeModelId)!.eval} />
-          )}
+          {/* AC + Governance Eval side-by-side */}
+          <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
+            {/* Acceptance Criteria */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Label>Acceptance Criteria</Label>
+                    {dirtyCriteria && (
+                      <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
+                        ⚠️
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={regenerateCriteria}
+                      className="gap-1 text-xs"
+                      title="Refresh acceptance criteria based on current Title & Description"
+                      disabled={isGenerating}
+                    >
+                      <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
+                      Regenerate
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setStory(prev => ({ 
+                        ...prev, 
+                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
+                      }))}
+                      className="gap-1 text-xs"
+                    >
+                      <Plus className="h-3 w-3" />
+                      Add
+                    </Button>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2">
+                  {story.acceptanceCriteria.map((criterion, index) => (
+                    <div key={index} className="flex items-start gap-2">
+                      <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
+                      <Textarea
+                        value={criterion}
+                        onChange={(e) => {
+                          const newCriteria = [...story.acceptanceCriteria];
+                          newCriteria[index] = e.target.value;
+                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                        }}
+                        placeholder="Enter acceptance criterion..."
+                        className={cn(
+                          "text-sm flex-1 min-h-[2.5rem] resize-none",
+                          highlightedContent?.field === 'acceptance-criteria' && 
+                          highlightedContent?.index === index && 
+                          "text-highlight-applied"
+                        )}
+                        rows={2}
+                      />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
+                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                        }}
+                        className="p-1 h-8 w-8"
+                      >
+                        <Minus className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                  {story.acceptanceCriteria.length === 0 && (
+                    <p className="text-sm text-muted-foreground italic">
+                      No acceptance criteria. Click "Add" to add one.
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Governance Evaluation */}
+            {(() => {
+              const activeRun = runs.find(r => r.model_id === activeModelId);
+              return activeRun?.eval && activeRun?.dor ? (
+                <GovernanceEvalCard
+                  evalResult={activeRun.eval}
+                  dor={activeRun.dor}
+                  acceptanceCriteria={story.acceptanceCriteria}
+                  onImproveWeakCriteria={activeRun.dor && !activeRun.dor.passed ? () => handleFixDoR(activeRun) : undefined}
+                />
+              ) : null;
+            })()}
+          </div>
         </div>
         </div>
       )}
@@ -1704,83 +1721,6 @@ export function StoryBuilder({
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Label>Acceptance Criteria</Label>
-                    {dirtyCriteria && (
-                      <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
-                        ⚠️
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={regenerateCriteria}
-                      className="gap-1 text-xs"
-                      title="Refresh acceptance criteria based on current Title & Description"
-                      disabled={isGenerating}
-                    >
-                      <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
-                      Regenerate Criteria
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setStory(prev => ({ 
-                        ...prev, 
-                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
-                      }))}
-                      className="gap-1 text-xs"
-                    >
-                      <Plus className="h-3 w-3" />
-                      Add Criterion
-                    </Button>
-                  </div>
-                </div>
-                <div className="space-y-2 mt-2">
-                  {story.acceptanceCriteria.map((criterion, index) => (
-                      <div key={index} className="flex items-start gap-2">
-                        <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
-                        <Textarea
-                          value={criterion}
-                          onChange={(e) => {
-                            const newCriteria = [...story.acceptanceCriteria];
-                            newCriteria[index] = e.target.value;
-                            setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                          }}
-                          placeholder="Enter acceptance criterion..."
-                          className={cn(
-                            "text-sm flex-1 min-h-[2.5rem] resize-none",
-                            highlightedContent?.field === 'acceptance-criteria' && 
-                            highlightedContent?.index === index && 
-                            "text-highlight-applied"
-                          )}
-                          rows={2}
-                        />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                        }}
-                        className="p-1 h-8 w-8"
-                      >
-                        <Minus className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  ))}
-                  {story.acceptanceCriteria.length === 0 && (
-                    <p className="text-sm text-muted-foreground italic">
-                      Generate a story or click "Add Criterion" to add acceptance criteria
-                    </p>
-                  )}
-                </div>
-              </div>
-
               <div className="flex items-center justify-between">
                 <div>
                   <Label htmlFor="story-points">Story Points</Label>
@@ -1813,6 +1753,101 @@ export function StoryBuilder({
             </CardContent>
           </Card>
 
+          {/* AC + Governance Eval side-by-side */}
+          <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
+            {/* Acceptance Criteria */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Label>Acceptance Criteria</Label>
+                    {dirtyCriteria && (
+                      <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
+                        ⚠️
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={regenerateCriteria}
+                      className="gap-1 text-xs"
+                      title="Refresh acceptance criteria based on current Title & Description"
+                      disabled={isGenerating}
+                    >
+                      <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
+                      Regenerate
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setStory(prev => ({ 
+                        ...prev, 
+                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
+                      }))}
+                      className="gap-1 text-xs"
+                    >
+                      <Plus className="h-3 w-3" />
+                      Add
+                    </Button>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2">
+                  {story.acceptanceCriteria.map((criterion, index) => (
+                    <div key={index} className="flex items-start gap-2">
+                      <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
+                      <Textarea
+                        value={criterion}
+                        onChange={(e) => {
+                          const newCriteria = [...story.acceptanceCriteria];
+                          newCriteria[index] = e.target.value;
+                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                        }}
+                        placeholder="Enter acceptance criterion..."
+                        className={cn(
+                          "text-sm flex-1 min-h-[2.5rem] resize-none",
+                          highlightedContent?.field === 'acceptance-criteria' && 
+                          highlightedContent?.index === index && 
+                          "text-highlight-applied"
+                        )}
+                        rows={2}
+                      />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
+                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                        }}
+                        className="p-1 h-8 w-8"
+                      >
+                        <Minus className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                  {story.acceptanceCriteria.length === 0 && (
+                    <p className="text-sm text-muted-foreground italic">
+                      Generate a story or click "Add" to add acceptance criteria
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Governance Evaluation */}
+            {runs[0]?.eval && runs[0]?.dor && (
+              <GovernanceEvalCard
+                evalResult={runs[0].eval}
+                dor={runs[0].dor}
+                acceptanceCriteria={story.acceptanceCriteria}
+                onImproveWeakCriteria={!runs[0].dor.passed ? () => handleFixDoR(runs[0]) : undefined}
+              />
+            )}
+          </div>
+
           {runs[0]?.dor && (
             <DoRStatusCard
               dor={runs[0].dor}
@@ -1820,7 +1855,6 @@ export function StoryBuilder({
               isFixing={fixingDoRRunIds.has(runs[0].run_id)}
             />
           )}
-          {runs[0]?.eval && <RunEvaluationCard evalResult={runs[0].eval} />}
 
           {/* View Run Input Button - Always shown */}
           {runs[0] && (
