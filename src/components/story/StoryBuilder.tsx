@@ -214,6 +214,7 @@ export function StoryBuilder({
    // Typewriter / Run Preset animation state
    const [typewriterActive, setTypewriterActive] = useState(false);
    const [generateButtonPulse, setGenerateButtonPulse] = useState(false);
+   const [chatButtonPulse, setChatButtonPulse] = useState(false);
    const generateButtonRef = useRef<HTMLButtonElement>(null);
    const typewriterAbortRef = useRef(false);
 
@@ -480,6 +481,9 @@ export function StoryBuilder({
       });
     } finally {
       setIsGenerating(false);
+      // Pulse the Chat button to nudge user that refinement is available
+      setChatButtonPulse(true);
+      setTimeout(() => setChatButtonPulse(false), 2400); // 3 cycles × 0.8s
     }
   };
 
@@ -836,6 +840,8 @@ export function StoryBuilder({
       });
     } finally {
       setIsGenerating(false);
+      setChatButtonPulse(true);
+      setTimeout(() => setChatButtonPulse(false), 2400);
     }
   };
 
@@ -1299,9 +1305,9 @@ export function StoryBuilder({
           
           <div className="flex items-center gap-2">
             <Button
-              onClick={onToggleChat}
+              onClick={() => { setChatButtonPulse(false); onToggleChat?.(); }}
               variant={showChat ? "default" : "outline"}
-              className="gap-2"
+              className={cn("gap-2", chatButtonPulse && "animate-btn-glow")}
               title="Open Story Refinement Chat"
             >
               <MessageSquare className="h-4 w-4" />

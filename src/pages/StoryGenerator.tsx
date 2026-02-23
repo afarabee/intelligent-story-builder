@@ -96,11 +96,7 @@ const StoryGenerator = () => {
 
   const handleStoryGenerated = () => {
     setStoryGenerated(true);
-    // On first load auto-run, keep chat hidden; otherwise expand it
-    if (!isFirstLoad) {
-      setShowChat(true);
-      setChatCollapsed(false);
-    }
+    // Chat stays closed after generation so user can review full-width story details
   };
 
   const handleNewStory = () => {
