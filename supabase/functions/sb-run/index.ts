@@ -509,7 +509,7 @@ function calculateEvalScores(
     return {
       overall: 1.0,
       needs_review: true,
-      dimensions: { clarity: 1, testability: 1, completeness: 1, scope: 1, consistency: 1 },
+      dimensions: { clarity: 1, testability: 1, completeness: 1, scope: 1 },
       flags,
       explanations
     };
@@ -544,22 +544,37 @@ function calculateEvalScores(
   else if (acCount >= 1) completeness = 2;
   else completeness = 1;
   
-  // Scope score (based on title/description length balance)
-  const titleLen = story.title?.length || 0;
-  const descLen = story.description?.length || 0;
-  let scope = 4;
-  if (titleLen < 10 || titleLen > 100) scope = 3;
-  if (descLen < 30) scope = 3;
-  if (descLen > 500) {
-    scope = 3;
+  // Scope score - functional analysis of story breadth
+  const acCount2 = story.acceptance_criteria?.length || 0;
+  let scope = 5;
+  
+  // Signal 1: Too many acceptance criteria suggests story covers too much
+  if (acCount2 > 5) scope -= 1;
+  
+  // Signal 2: Description contains multiple distinct user actions
+  const multiActionPatterns = /\b(and also|additionally|as well as|plus)\b/i;
+  const commaCount = (story.description?.match(/,/g) || []).length;
+  if (multiActionPatterns.test(story.description || '') || commaCount > 2) scope -= 1;
+  
+  // Signal 3: ACs reference many distinct domain concepts
+  // Heuristic: extract first 2-3 words of each AC as "subject", count distinct ones
+  const acSubjects = new Set<string>();
+  for (const ac of story.acceptance_criteria || []) {
+    const words = ac.trim().split(/\s+/).slice(0, 3).join(' ').toLowerCase();
+    acSubjects.add(words);
+  }
+  if (acSubjects.size > 3) scope -= 1;
+  
+  // Clamp to minimum 1
+  scope = Math.max(1, scope);
+  
+  if (scope <= 3) {
     flags.push("broad_requirements");
+    explanations["broad_requirements"] = ["Story may cover multiple features — consider splitting into smaller stories."];
   }
   
-  // Consistency score (all ACs should relate to description)
-  const consistency = dorResult.passed ? 4 : 3;
-  
-  const overall = Math.round(((clarity + testability + completeness + scope + consistency) / 5) * 10) / 10;
-  const needs_review = overall < 4 || testability < 3 || completeness < 3 || !dorResult.passed;
+  const overall = Math.round(((clarity + testability + completeness + scope) / 4) * 10) / 10;
+  const needs_review = overall < 4 || testability < 3 || completeness < 3 || scope < 3 || !dorResult.passed;
   
   // Add flags based on issues
   if (testability < 3) {
@@ -584,7 +599,7 @@ function calculateEvalScores(
   } = {
     overall,
     needs_review,
-    dimensions: { clarity, testability, completeness, scope, consistency },
+    dimensions: { clarity, testability, completeness, scope },
     flags
   };
   

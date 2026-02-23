@@ -66,10 +66,7 @@ export function EvalScoringHelpModal() {
                 <span className="font-medium text-foreground">Completeness:</span> Are key scenarios and constraints covered?
               </li>
               <li>
-                <span className="font-medium text-foreground">Scope:</span> Is it bounded and feasible?
-              </li>
-              <li>
-                <span className="font-medium text-foreground">Consistency:</span> Do story + criteria align without contradictions?
+                <span className="font-medium text-foreground">Scope:</span> Is the story focused on a single deliverable? Stories covering multiple features should be split.
               </li>
             </ul>
           </section>

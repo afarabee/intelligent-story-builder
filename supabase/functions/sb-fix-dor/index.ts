@@ -120,16 +120,27 @@ function calculateEvalScores(
   else if (acCount >= 1) completeness = 2;
   else completeness = 1;
 
-  const titleLen = story.title?.length || 0;
-  const descLen = story.description?.length || 0;
-  let scope = 4;
-  if (titleLen < 10 || titleLen > 100) scope = 3;
-  if (descLen < 30) scope = 3;
-  if (descLen > 500) { scope = 3; flags.push("broad_requirements"); }
+  // Scope score - functional analysis of story breadth
+  let scope = 5;
+  if (acCount > 5) scope -= 1;
+  const multiActionPatterns = /\b(and also|additionally|as well as|plus)\b/i;
+  const commaCount = (story.description?.match(/,/g) || []).length;
+  if (multiActionPatterns.test(story.description || '') || commaCount > 2) scope -= 1;
+  const acSubjects = new Set<string>();
+  for (const ac of story.acceptance_criteria || []) {
+    const words = ac.trim().split(/\s+/).slice(0, 3).join(' ').toLowerCase();
+    acSubjects.add(words);
+  }
+  if (acSubjects.size > 3) scope -= 1;
+  scope = Math.max(1, scope);
 
-  const consistency = dorResult.passed ? 4 : 3;
-  const overall = Math.round(((clarity + testability + completeness + scope + consistency) / 5) * 10) / 10;
-  const needs_review = overall < 4 || testability < 3 || completeness < 3 || !dorResult.passed;
+  if (scope <= 3) {
+    flags.push("broad_requirements");
+    explanations["broad_requirements"] = ["Story may cover multiple features — consider splitting into smaller stories."];
+  }
+
+  const overall = Math.round(((clarity + testability + completeness + scope) / 4) * 10) / 10;
+  const needs_review = overall < 4 || testability < 3 || completeness < 3 || scope < 3 || !dorResult.passed;
 
   if (testability < 3) {
     flags.push("unclear_acceptance_criteria");
@@ -144,7 +155,7 @@ function calculateEvalScores(
   const result: any = {
     overall,
     needs_review,
-    dimensions: { clarity, testability, completeness, scope, consistency },
+    dimensions: { clarity, testability, completeness, scope },
     flags,
   };
   if (Object.keys(explanations).length > 0) result.explanations = explanations;
