@@ -1,56 +1,39 @@
 
 
-## Root Cause: Custom Prompt Is Not Injected Into LLM System Prompt
+## Fix Compare Presets & Default Mode
 
-The fail-DoR presets rely on a `customPrompt` that forces subjective, untestable language. However, the `customPrompt` is never reaching the LLM.
+### Problem 1: Compare presets timeout (504)
+The `sb-run` edge function processes models **sequentially** in a `for` loop (line 744). Single runs take ~30s, so two sequential calls take ~60-150s, exceeding the edge function timeout limit.
 
-Here is what happens:
+**Fix**: Refactor the model processing loop in `supabase/functions/sb-run/index.ts` to run LLM calls **in parallel** using `Promise.all`. Extract the per-model logic (lines 744-901) into an async function, then map all models through it concurrently.
 
-1. The preset sends `customPrompt` in `project_settings`.
-2. `sb-run` stores it as `custom_prompt: customPrompt` in `templateInputs`.
-3. `fillPromptTemplate` tries to replace `{{custom_prompt}}` in the prompt template.
-4. The default prompt template is just: `"Generate a user story based on the following input..."` -- it contains **no `{{custom_prompt}}` placeholder**.
-5. So the custom prompt is silently dropped. The LLM never sees it.
-6. The LLM generates normal, testable ACs. DoR passes.
+### Problem 2: Default mode is 'compare'
+`src/components/story/StoryBuilder.tsx` line 199 initializes `runMode` to `'compare'`. Should be `'single'`.
 
-This is confirmed by the debug payload in the network response: the system prompt contains only the default template text with JSON instructions. The fail-inducing custom prompt is absent.
+**Fix**: Change `useState<'single' | 'compare'>('compare')` to `useState<'single' | 'compare'>('single')`.
 
-### Fix
+### Files to modify
+- `supabase/functions/sb-run/index.ts` — parallelize model processing with `Promise.all`
+- `src/components/story/StoryBuilder.tsx` — change default `runMode` to `'single'`
 
-Modify `supabase/functions/sb-run/index.ts` to append the `customPrompt` directly to the system prompt when it is non-empty, **after** template filling but **before** the JSON instruction block. This ensures custom prompts work regardless of whether the prompt template contains a `{{custom_prompt}}` placeholder.
+### Technical detail
 
-The same logic applies to `supabase/functions/sb-fix-dor/index.ts` if it also builds LLM prompts (it does for the fix/regeneration call).
-
-### Changes
-
-**`supabase/functions/sb-run/index.ts`** (around line 766-776):
-
-After `fillPromptTemplate` is called and before the JSON instruction is appended, check if `customPrompt` is non-empty and was not already consumed by template substitution. If the filled prompt still does not contain the custom prompt text, append it as an additional instruction block:
-
+In `sb-run/index.ts`, replace:
 ```typescript
-// Fill the prompt template
-const filledSystemPrompt = fillPromptTemplate(promptTemplate, templateInputs);
-
-// Append custom prompt if provided and not already in template
-let systemPromptWithCustom = filledSystemPrompt;
-if (customPrompt && customPrompt.trim().length > 0 && !filledSystemPrompt.includes(customPrompt.trim())) {
-  systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${customPrompt.trim()}`;
+for (let modelIndex = 0; modelIndex < effectiveModels.length; modelIndex++) {
+  // ... ~160 lines of per-model logic ...
+  runs.push(result);
 }
-
-// Append JSON instruction to system prompt
-const systemPromptWithJsonInstruction = `${systemPromptWithCustom}
-...existing JSON instructions...`;
 ```
 
-**`supabase/functions/sb-fix-dor/index.ts`**: Apply the same custom prompt injection if the fix function also receives and should honor a `customPrompt`. Need to check whether the fix function receives `customPrompt` in its request body and whether it builds LLM messages.
+With:
+```typescript
+const runPromises = effectiveModels.map(async (modelId, modelIndex) => {
+  // ... same per-model logic, but returning result instead of pushing ...
+  return result;
+});
+const runs: RunResult[] = await Promise.all(runPromises);
+```
 
-### Technical Details
-
-- **Files to modify**: `supabase/functions/sb-run/index.ts`, potentially `supabase/functions/sb-fix-dor/index.ts`
-- **Deploy**: Both edge functions after edit
-- **No database or frontend changes needed** -- the presets already send the correct `customPrompt` values; the backend just needs to use them
-
-### Verification
-
-After the fix, running the "Medium - Customer Login (Fail DoR)" preset should produce subjective, untestable ACs (because the fail-inducing prompt is now actually sent to the LLM), causing the testability ratio to drop below 0.5 and DoR to fail.
+This cuts compare mode wall time roughly in half, fitting within the timeout.
 
