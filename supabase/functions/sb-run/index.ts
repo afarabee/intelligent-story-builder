@@ -658,6 +658,11 @@ serve(async (req) => {
         ? project_settings.customPrompt
         : "";
 
+    const perModelCustomPrompts: Record<string, string> =
+      project_settings?.perModelCustomPrompts && typeof project_settings.perModelCustomPrompts === "object"
+        ? project_settings.perModelCustomPrompts
+        : {};
+
     // Default models based on run_mode (using cheapest options)
     const DEFAULT_SINGLE_MODEL = "openai:gpt-5-nano";
     const DEFAULT_COMPARE_MODELS = [
@@ -747,6 +752,9 @@ serve(async (req) => {
       const variant_id = isOpenAI ? "OPENAI_A" : isGemini ? "GEMINI_B" : `VARIANT_${modelIndex}`;
 
       // Build template inputs
+      // Resolve per-model custom prompt override
+      const effectiveCustomPrompt = perModelCustomPrompts[modelId] ?? customPrompt;
+
       const templateInputs: Record<string, string> = {
         project_name: project_settings?.projectName || project_settings?.project_name || '[none]',
         project_description: project_settings?.projectDescription || project_settings?.project_description || '[none]',
@@ -754,7 +762,7 @@ serve(async (req) => {
         tone: project_settings?.tone || '[none]',
         format: project_settings?.format || '[none]',
         raw_input: rawInputTrimmed.slice(0, MAX_TEXT_LENGTH),
-        custom_prompt: customPrompt || '[none]',
+        custom_prompt: effectiveCustomPrompt || '[none]',
         file_content: extractedFileText || '[none]',
         project_context: project_settings?.technicalContext || project_settings?.project_context || project_settings?.additionalContext || '[none]',
       };
@@ -764,8 +772,8 @@ serve(async (req) => {
 
       // Append custom prompt if provided and not already consumed by template
       let systemPromptWithCustom = filledSystemPrompt;
-      if (customPrompt && customPrompt.trim().length > 0 && !filledSystemPrompt.includes(customPrompt.trim())) {
-        systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${customPrompt.trim()}`;
+      if (effectiveCustomPrompt && effectiveCustomPrompt.trim().length > 0 && !filledSystemPrompt.includes(effectiveCustomPrompt.trim())) {
+        systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${effectiveCustomPrompt.trim()}`;
       }
       
       // Append JSON instruction to system prompt
