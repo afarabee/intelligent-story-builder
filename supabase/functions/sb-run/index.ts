@@ -738,11 +738,8 @@ serve(async (req) => {
     // Extract file content text from uploaded files (truncated)
     const extractedFileText = (project_settings?.fileContent || project_settings?.file_content || '').toString().slice(0, MAX_TEXT_LENGTH);
 
-    // Process each model (async loop for LLM calls)
-    const runs: RunResult[] = [];
-
-    for (let modelIndex = 0; modelIndex < effectiveModels.length; modelIndex++) {
-      const modelId = effectiveModels[modelIndex];
+    // Process each model in PARALLEL to avoid timeouts in compare mode
+    const runPromises = effectiveModels.map(async (modelId, modelIndex) => {
       const runId = crypto.randomUUID();
       
       const isOpenAI = modelId.toLowerCase().includes("openai");
@@ -827,16 +824,16 @@ Do not include any text outside the JSON object.`;
               acceptance_criteria: repairResult.criteria
             };
           } else {
-            // Repair failed - return empty ACs and mark for review (FIX #1: no generic fallback)
+            // Repair failed - return empty ACs and mark for review
             llmError = `AC repair failed: ${repairResult.error || 'insufficient criteria'}`;
             finalStory = {
               title: validation.normalized.title,
               description: validation.normalized.description,
-              acceptance_criteria: [] // Empty, not generic fallback
+              acceptance_criteria: []
             };
           }
         } else {
-          // Complete failure - no usable output (FIX #1: no generic fallback)
+          // Complete failure - no usable output
           llmError = `Invalid LLM response: ${validation.issues.join(", ")}`;
           finalStory = {
             title: '',
@@ -845,7 +842,7 @@ Do not include any text outside the JSON object.`;
           };
         }
       } else {
-        // LLM call failed (FIX #1: no generic fallback)
+        // LLM call failed
         llmError = llmResult.error || "Unknown LLM error";
         console.error(`[sb-run] requestId=${requestId} model=${modelId} LLM failed: ${llmError}`);
         
@@ -856,13 +853,13 @@ Do not include any text outside the JSON object.`;
         };
       }
 
-      // FIXED: Compute testability ONCE, then pass to DoR
+      // Compute testability ONCE, then pass to DoR
       const testabilityDebug = computeTestabilityDebug(finalStory.acceptance_criteria);
       
       // Run DoR validation using computed testability
       const dorResult = runDoRValidation(finalStory, testabilityDebug, llmError);
       
-      // Calculate eval scores based on story quality (now receives testability from DoR)
+      // Calculate eval scores based on story quality
       const evalResult = calculateEvalScores(finalStory, dorResult, llmError);
 
       // Build debug object with ACTUAL payload sent (redacted) + testability debug + build_id
@@ -897,8 +894,10 @@ Do not include any text outside the JSON object.`;
         `[sb-run] requestId=${requestId} run_id=${runId.slice(0, 8)} model=${modelId} dor_passed=${dorResult.passed} overall=${evalResult.overall} needs_review=${evalResult.needs_review} title="${finalStory.title?.slice(0, 50) || '[empty]'}"`,
       );
 
-      runs.push(result);
-    }
+      return result;
+    });
+
+    const runs: RunResult[] = await Promise.all(runPromises);
 
     const storyRows = runs.map((r) => ({
       session_id: sessionId,

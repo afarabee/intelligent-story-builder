@@ -196,7 +196,7 @@ export function StoryBuilder({
   
   // Compare mode state
   const [runs, setRuns] = useState<RunResponse[]>([]);
-  const [runMode, setRunMode] = useState<'single' | 'compare'>('compare');
+  const [runMode, setRunMode] = useState<'single' | 'compare'>('single');
   const [selectedModel, setSelectedModel] = useState<string>('openai:gpt-5-nano');
   const [activeModelId, setActiveModelId] = useState<string | null>(null);
   const [highlightedContent, setHighlightedContent] = useState<{ field: string, index?: number } | null>(null);
