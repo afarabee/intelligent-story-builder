@@ -1,97 +1,56 @@
 
 
-## Redesign: Governance Evaluation Card
+## Root Cause: Custom Prompt Is Not Injected Into LLM System Prompt
 
-### Overview
-Replace the current flat `RunEvaluationCard` with a rich, side-by-side layout where Acceptance Criteria sits on the left (~60%) and a new Governance Evaluation card sits on the right (~40%). The new eval card includes a progress bar, pass/fail status, expandable dimension rows, AC-level issue callouts, an "Improve Weak Criteria" button, iteration metadata, and a three-dot options menu.
+The fail-DoR presets rely on a `customPrompt` that forces subjective, untestable language. However, the `customPrompt` is never reaching the LLM.
 
-### Layout Change
+Here is what happens:
 
-Currently in both the **single-run view** (lines ~1670-1823) and the **editing-from-compare view** (lines ~1498-1667), the Acceptance Criteria section lives inside the "User Story Details" card, with `DoRStatusCard` and `RunEvaluationCard` stacked below as separate cards.
+1. The preset sends `customPrompt` in `project_settings`.
+2. `sb-run` stores it as `custom_prompt: customPrompt` in `templateInputs`.
+3. `fillPromptTemplate` tries to replace `{{custom_prompt}}` in the prompt template.
+4. The default prompt template is just: `"Generate a user story based on the following input..."` -- it contains **no `{{custom_prompt}}` placeholder**.
+5. So the custom prompt is silently dropped. The LLM never sees it.
+6. The LLM generates normal, testable ACs. DoR passes.
 
-**New layout**: Extract the Acceptance Criteria block out of the main card and place it in a 60/40 grid alongside the new eval card:
+This is confirmed by the debug payload in the network response: the system prompt contains only the default template text with JSON instructions. The fail-inducing custom prompt is absent.
 
-```text
-+------------------------------------------+
-| User Story Details Card                  |
-| (Title, Description, Story Points)       |
-+------------------------------------------+
-|                                          |
-| +--- 60% --------+ +--- 40% ----------+ |
-| | Acceptance      | | Governance       | |
-| | Criteria        | | Evaluation       | |
-| | (editable list) | | - Overall score  | |
-| |                 | | - Pass/Fail      | |
-| |                 | | - Dimensions     | |
-| |                 | | - AC Issues      | |
-| |                 | | - Improve btn    | |
-| |                 | | - Iteration info | |
-| +-----------------+ +------------------+ |
-+------------------------------------------+
-| DoR Status Card                          |
-+------------------------------------------+
+### Fix
+
+Modify `supabase/functions/sb-run/index.ts` to append the `customPrompt` directly to the system prompt when it is non-empty, **after** template filling but **before** the JSON instruction block. This ensures custom prompts work regardless of whether the prompt template contains a `{{custom_prompt}}` placeholder.
+
+The same logic applies to `supabase/functions/sb-fix-dor/index.ts` if it also builds LLM prompts (it does for the fix/regeneration call).
+
+### Changes
+
+**`supabase/functions/sb-run/index.ts`** (around line 766-776):
+
+After `fillPromptTemplate` is called and before the JSON instruction is appended, check if `customPrompt` is non-empty and was not already consumed by template substitution. If the filled prompt still does not contain the custom prompt text, append it as an additional instruction block:
+
+```typescript
+// Fill the prompt template
+const filledSystemPrompt = fillPromptTemplate(promptTemplate, templateInputs);
+
+// Append custom prompt if provided and not already in template
+let systemPromptWithCustom = filledSystemPrompt;
+if (customPrompt && customPrompt.trim().length > 0 && !filledSystemPrompt.includes(customPrompt.trim())) {
+  systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${customPrompt.trim()}`;
+}
+
+// Append JSON instruction to system prompt
+const systemPromptWithJsonInstruction = `${systemPromptWithCustom}
+...existing JSON instructions...`;
 ```
 
-### New Component: `GovernanceEvalCard`
-
-Create `src/components/story/GovernanceEvalCard.tsx` to replace `RunEvaluationCard` in the single-run and editing-from-compare views.
-
-**Props:**
-- `evalResult: EvalResult` (same interface as today)
-- `dor: { passed: boolean; iterations: number; fail_reasons: string[] }`
-- `acceptanceCriteria: string[]` (to generate AC-specific callout text)
-- `onImproveWeakCriteria?: () => void`
-- `onMenuAction?: (action: string) => void` (for three-dot menu)
-
-**Internal structure:**
-
-1. **Header row**: "Governance Evaluation" title on the left, three-dot `MoreVertical` icon button on the right (dropdown with placeholder options like "Export Report", "View Raw Scores", "Reset Evaluation").
-
-2. **Overall Readiness score**: Display `evalResult.overall / 5` with a `Progress` bar. Bar color: green (`bg-green-500`) if `!evalResult.needs_review`, amber/orange (`bg-amber-500`) if `needs_review`.
-
-3. **Status line**: 
-   - If passed (`!needs_review`): Green `CheckCircle2` icon + "Passed" text.
-   - If not ready (`needs_review`): Red `AlertCircle` icon + "Not Ready" + short summary derived from flags/explanations (e.g., "2 criteria need measurable outcomes").
-
-4. **Dimension rows**: Each of the 5 dimensions (Clarity, Testability, Completeness, Scope, Consistency) rendered as a collapsible row:
-   - Dimension name (capitalized, replace underscores)
-   - Colored status badge based on score:
-     - Score >= 4.5: green "Excellent"
-     - Score >= 3.5: amber "Good"  
-     - Score >= 2.5: amber "Review"
-     - Score < 2.5: red "Needs Work"
-   - Chevron icon that expands to show flag explanations for that dimension
-
-5. **AC-level issue callouts**: For each index in `unclear_ac_indices`, render a row with a red `AlertTriangle` icon and text like "AC #1. {explanation from flags/explanations}". If no specific explanation exists, use a generic message based on the flag type.
-
-6. **"Improve Weak Criteria" button**: Full-width, blue variant (`className="w-full bg-blue-600 hover:bg-blue-700 text-white"`). Calls `onImproveWeakCriteria`.
-
-7. **Iteration metadata**: Small muted text below the button: "(Iteration: {dor.iterations} - Last score: {evalResult.overall})"
-
-### Changes to `StoryBuilder.tsx`
-
-**Single-run view** (around lines 1670-1823):
-- Move the Acceptance Criteria `<div>` block out of the "User Story Details" Card.
-- Place it in a `grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4` layout alongside `GovernanceEvalCard`.
-- Remove the standalone `<RunEvaluationCard>` call (line 1823).
-- Keep `DoRStatusCard` below the grid as before.
-
-**Editing-from-compare view** (around lines 1498-1667):
-- Same restructuring: extract Acceptance Criteria, pair it with `GovernanceEvalCard` in a 60/40 grid.
-- Remove the standalone `<RunEvaluationCard>` call (line 1664).
-
-### Changes to `ComparePanel.tsx`
-
-Keep `ComparePanel` using the existing `RunEvaluationCard` for the compare view since space is limited in side-by-side comparison cards. The redesign only applies to the detailed single-run and edit views.
+**`supabase/functions/sb-fix-dor/index.ts`**: Apply the same custom prompt injection if the fix function also receives and should honor a `customPrompt`. Need to check whether the fix function receives `customPrompt` in its request body and whether it builds LLM messages.
 
 ### Technical Details
 
-**Files to create:**
-- `src/components/story/GovernanceEvalCard.tsx` - New component
+- **Files to modify**: `supabase/functions/sb-run/index.ts`, potentially `supabase/functions/sb-fix-dor/index.ts`
+- **Deploy**: Both edge functions after edit
+- **No database or frontend changes needed** -- the presets already send the correct `customPrompt` values; the backend just needs to use them
 
-**Files to modify:**
-- `src/components/story/StoryBuilder.tsx` - Restructure single-run and edit-from-compare layouts to use the 60/40 grid with GovernanceEvalCard
-- `src/index.css` - Add a custom progress bar color utility if needed for the amber/green conditional coloring
+### Verification
 
-**No new dependencies needed.** Uses existing Radix primitives (Collapsible, DropdownMenu, Progress) and Lucide icons.
+After the fix, running the "Medium - Customer Login (Fail DoR)" preset should produce subjective, untestable ACs (because the fail-inducing prompt is now actually sent to the LLM), causing the testability ratio to drop below 0.5 and DoR to fail.
 
