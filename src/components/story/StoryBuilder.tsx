@@ -401,7 +401,7 @@ export function StoryBuilder({
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: rawInput,
-          project_settings: { customPrompt },
+          project_settings: { customPrompt, perModelCustomPrompts: undefined },
           run_mode: runMode,
           models,
         },
@@ -764,7 +764,10 @@ export function StoryBuilder({
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: preset.rawInput,
-          project_settings: { customPrompt: preset.customPrompt ?? '' },
+          project_settings: { 
+            customPrompt: preset.customPrompt ?? '',
+            perModelCustomPrompts: preset.perModelCustomPrompts,
+          },
           run_mode: mode,
           models,
         },

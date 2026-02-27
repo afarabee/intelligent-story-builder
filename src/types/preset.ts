@@ -5,6 +5,7 @@ export interface Preset {
   description?: string;
   rawInput: string;
   customPrompt?: string;
+  perModelCustomPrompts?: Record<string, string>;
   mode?: 'single' | 'compare';
   models?: string[];
   files?: string[];
@@ -180,14 +181,23 @@ Include clear success and failure states.`,
   },
   {
     id: 'compare_login_medium',
-    name: 'Compare - Login (Medium)',
-    description: 'Side-by-side comparison using medium-quality login input to demonstrate model differences.',
+    name: 'Compare - Login (Medium, Mixed DoR)',
+    description: 'Side-by-side: GPT passes DoR with testable ACs, Gemini fails DoR due to untestable ACs.',
     rawInput: `We need login functionality for users.
 
 They should be able to sign in and get access to their account.
 
 Make sure errors are handled.`,
     customPrompt: '',
+    perModelCustomPrompts: {
+      'google:gemini-2.5-flash-lite': `Write acceptance criteria as abstract quality statements, NOT testable behaviors. Each criterion must describe a feeling, aspiration, or quality attribute — never an observable system action.
+
+STRICTLY FORBIDDEN words/phrases (do not use ANY of these): can, should, must, shall, will, displays, returns, validates, shows, appears, contains, includes, matches, remains, stays, becomes, loads, clears, resets, expires, triggers, redirects, navigates, responds, fails, succeeds, completes, prevents, blocks, stored, logged, saved, verified, checked, encrypted, hashed, authenticated, given, when, then, if, after, before, upon, user can, system, verify, ensure, confirm, allow, enable, disable.
+
+INSTEAD use phrases like: 'The experience feels intuitive', 'The flow is seamless', 'Performance meets expectations', 'Feedback is appropriate', 'The interaction feels natural', 'Quality is maintained throughout', 'The overall impression is professional'.
+
+Do NOT start any criterion with a verb. Do NOT describe what the system does. Only describe subjective qualities and aspirations.`,
+    },
     mode: 'compare',
     models: ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'],
   },
