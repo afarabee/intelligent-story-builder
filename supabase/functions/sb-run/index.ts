@@ -764,9 +764,15 @@ serve(async (req) => {
 
       // Fill the prompt template
       const filledSystemPrompt = fillPromptTemplate(promptTemplate, templateInputs);
+
+      // Append custom prompt if provided and not already consumed by template
+      let systemPromptWithCustom = filledSystemPrompt;
+      if (customPrompt && customPrompt.trim().length > 0 && !filledSystemPrompt.includes(customPrompt.trim())) {
+        systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${customPrompt.trim()}`;
+      }
       
       // Append JSON instruction to system prompt
-      const systemPromptWithJsonInstruction = `${filledSystemPrompt}
+      const systemPromptWithJsonInstruction = `${systemPromptWithCustom}
 
 IMPORTANT: You MUST respond with valid JSON only. The response must be a JSON object with exactly these fields:
 - "title": string (5-10 words, clear and concise)
