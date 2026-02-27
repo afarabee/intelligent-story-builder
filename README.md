@@ -1,4 +1,4 @@
-# E2E AI Story Builder
+# E2E Intelligent AI Story Builder
 
 **End-to-end AI-powered user story generation with Definition-of-Ready enforcement, evaluation scoring, and human-in-the-loop review.**
 
