@@ -25,7 +25,6 @@ import {
   ChevronUp,
   RefreshCw,
   X,
-  XCircle,
   Eye,
   Trash2,
   Send,
@@ -48,7 +47,7 @@ import { ComparePanel } from "./ComparePanel";
 import { RunEvaluationCard } from "./RunEvaluationCard";
 import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
-import { DoRStatusCard } from "./DoRStatusCard";
+
 import { GeneratingOverlay } from "./GeneratingOverlay";
 
 // Type for backend run response
@@ -1857,14 +1856,6 @@ export function StoryBuilder({
             )}
           </div>
 
-          {runs[0]?.dor && (
-            <DoRStatusCard
-              dor={runs[0].dor}
-              onFixWithAI={() => handleFixDoR(runs[0])}
-              isFixing={fixingDoRRunIds.has(runs[0].run_id)}
-            />
-          )}
-
           {/* View Run Input Button - Always shown */}
           {runs[0] && (
             <Button 
@@ -1999,50 +1990,6 @@ export function StoryBuilder({
       />
       </div>
 
-      {/* Sticky DoR Status Bar */}
-      {storyGenerated && !isGenerating && runs.length > 0 && runs[0]?.dor && (
-        <div className={cn(
-          "fixed bottom-0 left-0 right-0 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] animate-dor-pulse",
-          runs[0].dor.passed
-            ? "bg-green-600 dark:bg-green-700"
-            : "bg-red-600 dark:bg-red-700"
-        )}>
-          <div className="max-w-[900px] mx-auto px-6 py-3 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              {runs[0].dor.passed ? (
-                <CheckCircle className="h-5 w-5 text-white flex-shrink-0" />
-              ) : (
-                <XCircle className="h-5 w-5 text-white flex-shrink-0" />
-              )}
-              <div className="min-w-0">
-                <span className="text-sm font-bold text-white">
-                  Definition of Ready: {runs[0].dor.passed ? "Passed ✓" : "Failed ✗"}
-                </span>
-                {!runs[0].dor.passed && runs[0].dor.fail_reasons.length > 0 && (
-                  <p className="text-xs text-white/80 truncate">
-                    {runs[0].dor.fail_reasons[0]}
-                  </p>
-                )}
-              </div>
-            </div>
-            {!runs[0].dor.passed && (
-              <Button
-                size="sm"
-                className="gap-2 flex-shrink-0 bg-white text-red-700 font-bold hover:bg-white/90"
-                onClick={() => handleFixDoR(runs[0])}
-                disabled={fixingDoRRunIds.has(runs[0].run_id)}
-              >
-                {fixingDoRRunIds.has(runs[0].run_id) ? (
-                  <RefreshCw className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="h-4 w-4" />
-                )}
-                {fixingDoRRunIds.has(runs[0].run_id) ? "Fixing…" : "Fix with AI"}
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }
