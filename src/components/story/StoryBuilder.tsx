@@ -1713,6 +1713,7 @@ export function StoryBuilder({
                   dor={activeRun.dor}
                   acceptanceCriteria={story.acceptanceCriteria}
                   onImproveWeakCriteria={activeRun.dor && !activeRun.dor.passed ? () => handleFixDoR(activeRun) : undefined}
+                  isFixing={fixingDoRRunIds.has(activeRun.run_id)}
                 />
               ) : null;
             })()}
@@ -1881,6 +1882,7 @@ export function StoryBuilder({
                 dor={runs[0].dor}
                 acceptanceCriteria={story.acceptanceCriteria}
                 onImproveWeakCriteria={!runs[0].dor.passed ? () => handleFixDoR(runs[0]) : undefined}
+                isFixing={fixingDoRRunIds.has(runs[0].run_id)}
               />
             )}
           </div>
