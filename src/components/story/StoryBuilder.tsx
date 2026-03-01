@@ -1643,15 +1643,23 @@ export function StoryBuilder({
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
                           setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          e.target.style.height = 'auto';
+                          e.target.style.height = e.target.scrollHeight + 'px';
+                        }}
+                        ref={(el) => {
+                          if (el) {
+                            el.style.height = 'auto';
+                            el.style.height = el.scrollHeight + 'px';
+                          }
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
-                          "text-sm flex-1 min-h-[2.5rem] resize-none",
+                          "text-sm flex-1 min-h-[2.5rem] resize-none overflow-hidden",
                           highlightedContent?.field === 'acceptance-criteria' && 
                           highlightedContent?.index === index && 
                           "text-highlight-applied"
                         )}
-                        rows={2}
+                        rows={1}
                       />
                       <Button
                         variant="ghost"
@@ -1813,15 +1821,23 @@ export function StoryBuilder({
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
                           setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          e.target.style.height = 'auto';
+                          e.target.style.height = e.target.scrollHeight + 'px';
+                        }}
+                        ref={(el) => {
+                          if (el) {
+                            el.style.height = 'auto';
+                            el.style.height = el.scrollHeight + 'px';
+                          }
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
-                          "text-sm flex-1 min-h-[2.5rem] resize-none",
+                          "text-sm flex-1 min-h-[2.5rem] resize-none overflow-hidden",
                           highlightedContent?.field === 'acceptance-criteria' && 
                           highlightedContent?.index === index && 
                           "text-highlight-applied"
                         )}
-                        rows={2}
+                        rows={1}
                       />
                       <Button
                         variant="ghost"
