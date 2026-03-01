@@ -116,7 +116,9 @@ const StoryGenerator = () => {
   };
 
   const handleToggleChat = () => {
-    setShowChat(!showChat);
+    const next = !showChat;
+    setShowChat(next);
+    if (next) setChatCollapsed(false);
   };
 
   const handleToggleSidebar = () => {
