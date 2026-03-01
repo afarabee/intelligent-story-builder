@@ -1,7 +1,16 @@
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle, AlertCircle, Sparkles, RefreshCw } from "lucide-react";
+
+const FIXING_MESSAGES = [
+  "Rewriting acceptance criteria…",
+  "Checking testability…",
+  "Improving clarity…",
+  "Validating structure…",
+  "Almost done…",
+];
 
 interface DoRResult {
   passed: boolean;
@@ -16,6 +25,14 @@ interface DoRStatusCardProps {
 }
 
 export function DoRStatusCard({ dor, onFixWithAI, isFixing }: DoRStatusCardProps) {
+  const [msgIndex, setMsgIndex] = useState(0);
+
+  useEffect(() => {
+    if (!isFixing) { setMsgIndex(0); return; }
+    const id = setInterval(() => setMsgIndex(p => (p + 1) % FIXING_MESSAGES.length), 2500);
+    return () => clearInterval(id);
+  }, [isFixing]);
+
   return (
     <Card className={dor.passed ? "bg-green-50/50 border-green-200 dark:bg-green-950/20 dark:border-green-900" : "bg-red-50/50 border-red-200 dark:bg-red-950/20 dark:border-red-900"}>
       <CardHeader className="pb-2 pt-3">
@@ -54,6 +71,30 @@ export function DoRStatusCard({ dor, onFixWithAI, isFixing }: DoRStatusCardProps
               ))}
             </ul>
           </div>
+
+          {isFixing && (
+            <div className="mt-3 rounded-lg bg-primary/10 border border-primary/20 p-3 animate-fade-in">
+              <div className="flex items-center gap-2">
+                <div className="relative flex-shrink-0">
+                  <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
+                  <Sparkles className="relative h-4 w-4 text-primary animate-pulse" />
+                </div>
+                <p key={msgIndex} className="text-xs font-medium text-primary animate-fade-in">
+                  {FIXING_MESSAGES[msgIndex]}
+                </p>
+              </div>
+              <div className="flex gap-1 mt-2 ml-6">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="h-1.5 w-1.5 rounded-full bg-primary/60"
+                    style={{ animation: `pulse 1.4s ease-in-out ${i * 0.2}s infinite` }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
           {onFixWithAI && (
             <Button
               size="sm"
