@@ -57,10 +57,15 @@ const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.Component
 
     useEffect(() => {
       const el = innerRef.current;
-      if (el) {
+      if (!el) return;
+      const resize = () => {
         el.style.height = 'auto';
         el.style.height = el.scrollHeight + 'px';
-      }
+      };
+      resize();
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(el);
+      return () => ro.disconnect();
     }, [value]);
 
     return (
