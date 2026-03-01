@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -49,6 +49,35 @@ import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
+
+// Auto-resizing textarea that adjusts height on mount and when value changes
+const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<typeof Textarea>>(
+  ({ value, onChange, ...props }, _ref) => {
+    const innerRef = useRef<HTMLTextAreaElement>(null);
+
+    useEffect(() => {
+      const el = innerRef.current;
+      if (el) {
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      }
+    }, [value]);
+
+    return (
+      <Textarea
+        ref={innerRef}
+        value={value}
+        onChange={(e) => {
+          onChange?.(e);
+          const el = e.target;
+          el.style.height = 'auto';
+          el.style.height = el.scrollHeight + 'px';
+        }}
+        {...props}
+      />
+    );
+  }
+);
 
 // Type for backend run response
 interface RunResponse {
@@ -1637,20 +1666,12 @@ export function StoryBuilder({
                   {story.acceptanceCriteria.map((criterion, index) => (
                     <div key={index} className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
-                      <Textarea
+                      <AutoResizeTextarea
                         value={criterion}
                         onChange={(e) => {
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
                           setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                          e.target.style.height = 'auto';
-                          e.target.style.height = e.target.scrollHeight + 'px';
-                        }}
-                        ref={(el) => {
-                          if (el) {
-                            el.style.height = 'auto';
-                            el.style.height = el.scrollHeight + 'px';
-                          }
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
@@ -1815,20 +1836,12 @@ export function StoryBuilder({
                   {story.acceptanceCriteria.map((criterion, index) => (
                     <div key={index} className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
-                      <Textarea
+                      <AutoResizeTextarea
                         value={criterion}
                         onChange={(e) => {
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
                           setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
-                          e.target.style.height = 'auto';
-                          e.target.style.height = e.target.scrollHeight + 'px';
-                        }}
-                        ref={(el) => {
-                          if (el) {
-                            el.style.height = 'auto';
-                            el.style.height = el.scrollHeight + 'px';
-                          }
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
