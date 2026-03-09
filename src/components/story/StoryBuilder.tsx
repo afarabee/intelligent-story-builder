@@ -2004,12 +2004,12 @@ export function StoryBuilder({
               </div>
               
               <Button
-                  variant="accent"
-                  className="w-full gap-2"
+                  variant="outline"
+                  size="sm"
+                  className="w-full gap-2 bg-primary text-primary-foreground"
                   disabled={!story.title}>
-                  
                 <Send className="h-4 w-4" />
-                {story.title ? "Push to Azure DevOps" : "Generate story first"}
+                {story.title ? "Step 7: Push to Azure DevOps" : "Generate story first"}
               </Button>
             </CardContent>
           </Card>
