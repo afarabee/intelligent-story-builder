@@ -1343,7 +1343,7 @@ export function StoryBuilder({
             <Button
               onClick={() => {setChatButtonPulse(false);onToggleChat?.();}}
               variant={showChat ? "default" : "outline"}
-              className={cn("gap-2", chatButtonPulse && "animate-btn-glow")}
+              className={cn("gap-2 bg-primary text-primary-foreground", chatButtonPulse && "animate-btn-glow")}
               title="Open Story Refinement Chat">
               
               <MessageSquare className="h-4 w-4" />
