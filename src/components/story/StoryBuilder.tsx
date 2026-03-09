@@ -8,18 +8,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { 
-  CheckCircle, 
-  Clock, 
-  Zap, 
-  User, 
-  FileText, 
-  GitBranch, 
-  Upload, 
-  Download, 
-  RotateCcw, 
-  Sparkles, 
-  Code, 
+import {
+  CheckCircle,
+  Clock,
+  Zap,
+  User,
+  FileText,
+  GitBranch,
+  Upload,
+  Download,
+  RotateCcw,
+  Sparkles,
+  Code,
   Database,
   ChevronDown,
   ChevronUp,
@@ -34,8 +34,8 @@ import {
   History,
   MessageSquare,
   Settings as SettingsIcon,
-  ArrowLeft
-} from "lucide-react";
+  ArrowLeft } from
+"lucide-react";
 import { cn } from "@/lib/utils";
 import { SettingsModal } from "@/components/settings/SettingsModal";
 import { NewStoryConfirmDialog } from "@/components/ui/new-story-confirm-dialog";
@@ -78,9 +78,9 @@ const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.Component
           el.style.height = 'auto';
           el.style.height = el.scrollHeight + 'px';
         }}
-        {...props}
-      />
-    );
+        {...props} />);
+
+
   }
 );
 
@@ -112,7 +112,7 @@ interface RunResponse {
       provider: string;
       model: string;
       prompt_version: string;
-      messages: Array<{ role: string; content: string }>;
+      messages: Array<{role: string;content: string;}>;
       payload: unknown;
     };
   };
@@ -151,10 +151,10 @@ interface StoryBuilderProps {
   showChat?: boolean;
   onToggleChat?: () => void;
   onSetApplySuggestionHandler?: (
-    handler: (type: string, content: string) => void, 
-    restoreHandler?: (version: StoryVersion) => void,
-    undoHandler?: () => void
-  ) => void;
+  handler: (type: string, content: string) => void,
+  restoreHandler?: (version: StoryVersion) => void,
+  undoHandler?: () => void)
+  => void;
   onSetRestartStoryHandler?: (handler: () => void) => void;
   onNewStory?: () => void;
   storyGenerated?: boolean;
@@ -163,20 +163,20 @@ interface StoryBuilderProps {
   onSetNewStoryHandler?: (handler: () => void) => void;
   onStoryUpdate?: (story: any) => void;
   onSetPresetHandlers?: (
-    selectedPreset: string,
-    onPresetChange: (value: string) => void,
-    onApplyPreset: () => void,
-    onRunPreset: (presetId: string) => void
-  ) => void;
+  selectedPreset: string,
+  onPresetChange: (value: string) => void,
+  onApplyPreset: () => void,
+  onRunPreset: (presetId: string) => void)
+  => void;
 }
 
-export function StoryBuilder({ 
-  showChat = false, 
-  onToggleChat, 
+export function StoryBuilder({
+  showChat = false,
+  onToggleChat,
   onSetApplySuggestionHandler,
-  onSetRestartStoryHandler, 
-  onNewStory, 
-  storyGenerated = false, 
+  onSetRestartStoryHandler,
+  onNewStory,
+  storyGenerated = false,
   onStoryGenerated,
   onVersionsChange,
   onSetNewStoryHandler,
@@ -226,36 +226,36 @@ export function StoryBuilder({
   const [isGeneratingDevNotes, setIsGeneratingDevNotes] = useState(false);
   const [hasDevNotes, setHasDevNotes] = useState(false);
   const [devNotesOpen, setDevNotesOpen] = useState(true);
-  
+
   // Compare mode state
   const [runs, setRuns] = useState<RunResponse[]>([]);
   const [runMode, setRunMode] = useState<'single' | 'compare'>('single');
   const [selectedModel, setSelectedModel] = useState<string>('openai:gpt-5-nano');
   const [activeModelId, setActiveModelId] = useState<string | null>(null);
-  const [highlightedContent, setHighlightedContent] = useState<{ field: string, index?: number } | null>(null);
+  const [highlightedContent, setHighlightedContent] = useState<{field: string;index?: number;} | null>(null);
   const [showNewStoryConfirm, setShowNewStoryConfirm] = useState(false);
   // State for editing a specific version from compare view
   const [isEditingFromCompare, setIsEditingFromCompare] = useState(false);
-  
+
   // Run input modal state
   const [runInputModalOpen, setRunInputModalOpen] = useState(false);
   const [selectedRunForInput, setSelectedRunForInput] = useState<RunResponse | null>(null);
 
-   // Fix DoR state
-   const [fixingDoRRunIds, setFixingDoRRunIds] = useState<Set<string>>(new Set());
+  // Fix DoR state
+  const [fixingDoRRunIds, setFixingDoRRunIds] = useState<Set<string>>(new Set());
 
-   // Typewriter / Run Preset animation state
-   const [typewriterActive, setTypewriterActive] = useState(false);
-   const [generateButtonPulse, setGenerateButtonPulse] = useState(false);
-   const [chatButtonPulse, setChatButtonPulse] = useState(false);
-   const generateButtonRef = useRef<HTMLButtonElement>(null);
-   const typewriterAbortRef = useRef(false);
+  // Typewriter / Run Preset animation state
+  const [typewriterActive, setTypewriterActive] = useState(false);
+  const [generateButtonPulse, setGenerateButtonPulse] = useState(false);
+  const [chatButtonPulse, setChatButtonPulse] = useState(false);
+  const generateButtonRef = useRef<HTMLButtonElement>(null);
+  const typewriterAbortRef = useRef(false);
 
   // Auto-save state
   const [lastAutoSaveContent, setLastAutoSaveContent] = useState<string>('');
   const autoSaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const autoSaveIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  
+
   // Pre-undo state for reverting AI suggestions
   const [preUndoState, setPreUndoState] = useState<{
     story: UserStory;
@@ -316,7 +316,7 @@ export function StoryBuilder({
       storyPoints: story.storyPoints,
       testData: testData
     };
-    
+
     // Check if content has actually changed before saving
     const currentSnapshot = JSON.stringify(storyContent);
     if (currentSnapshot !== lastAutoSaveContent) {
@@ -328,15 +328,15 @@ export function StoryBuilder({
   // Debounced auto-save after 10 seconds of no typing
   useEffect(() => {
     const currentSnapshot = createContentSnapshot();
-    
+
     // Only set up auto-save if content has changed and story has meaningful content
-    if (currentSnapshot !== lastAutoSaveContent && 
-        (story.title.trim() || story.description.trim() || story.acceptanceCriteria.length > 0)) {
+    if (currentSnapshot !== lastAutoSaveContent && (
+    story.title.trim() || story.description.trim() || story.acceptanceCriteria.length > 0)) {
       // Clear existing timeout
       if (autoSaveTimeoutRef.current) {
         clearTimeout(autoSaveTimeoutRef.current);
       }
-      
+
       // Set new timeout for 10 seconds
       autoSaveTimeoutRef.current = setTimeout(() => {
         saveAutoVersion("Edited by User");
@@ -355,13 +355,13 @@ export function StoryBuilder({
     // Set up 2-minute interval
     autoSaveIntervalRef.current = setInterval(() => {
       const currentSnapshot = createContentSnapshot();
-      if (currentSnapshot !== lastAutoSaveContent && 
-          (story.title.trim() || story.description.trim() || story.acceptanceCriteria.length > 0)) {
+      if (currentSnapshot !== lastAutoSaveContent && (
+      story.title.trim() || story.description.trim() || story.acceptanceCriteria.length > 0)) {
         const now = new Date();
-        const timeString = now.toLocaleTimeString('en-US', { 
-          hour: '2-digit', 
-          minute: '2-digit', 
-          hour12: true 
+        const timeString = now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
         });
         saveAutoVersion(`Auto-Save @ ${timeString}`);
       }
@@ -415,29 +415,29 @@ export function StoryBuilder({
         description: "",
         acceptanceCriteria: [],
         storyPoints: 0,
-        status: "draft" as const,
+        status: "draft" as const
       }));
       setTestData({
         userInputs: [],
         edgeCases: [],
         apiResponses: [],
-        codeSnippets: [],
+        codeSnippets: []
       });
 
       onStoryGenerated?.();
-      
+
       // Call sb-run edge function with selected mode
-      const models = runMode === 'compare' 
-        ? ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'] 
-        : [selectedModel];
-      
+      const models = runMode === 'compare' ?
+      ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'] :
+      [selectedModel];
+
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: rawInput,
           project_settings: { customPrompt, perModelCustomPrompts: undefined },
           run_mode: runMode,
-          models,
-        },
+          models
+        }
       });
 
       if (error) throw error;
@@ -454,7 +454,7 @@ export function StoryBuilder({
       // For single-story state (backward compatibility), use first run
       const run = data.runs[0];
       const finalStory = run.final_story;
-      
+
       const generatedStory = {
         ...story,
         title: finalStory.title,
@@ -477,7 +477,7 @@ export function StoryBuilder({
       setOriginalTitle(generatedStory.title);
       setOriginalDescription(generatedStory.description);
       setDirtyCriteria(false);
-      
+
       // Save original draft for restart functionality
       setSavedOriginalStory({
         title: generatedStory.title,
@@ -486,7 +486,7 @@ export function StoryBuilder({
         storyPoints: generatedStory.storyPoints
       });
       setSavedOriginalTestData({ ...generatedTestData });
-      
+
       // Notify parent of story update
       onStoryUpdate?.(generatedStory);
 
@@ -500,17 +500,17 @@ export function StoryBuilder({
       };
       saveVersion(storyContent, "Initial Generation");
       setLastAutoSaveContent(JSON.stringify(storyContent));
-      
+
       toast({
         title: "Stories Generated",
-        description: `Generated ${data.runs.length} stories for comparison.`,
+        description: `Generated ${data.runs.length} stories for comparison.`
       });
     } catch (error) {
       console.error("Error generating story:", error);
       toast({
         title: "Generation Failed",
         description: "Failed to generate story. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsGenerating(false);
@@ -522,17 +522,17 @@ export function StoryBuilder({
 
   const generateDevNotes = async () => {
     setIsGeneratingDevNotes(true);
-    
-    // Simulate GitHub scanning
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    const devCodeSnippets = [
-      "// Authentication service\nclass AuthService {\n  async register(email, password) {\n    const validation = this.validateInput(email, password);\n    if (!validation.isValid) throw new Error(validation.error);\n    return await this.createUser(email, password);\n  }\n}",
-      "// Email validation\nconst isValidEmail = (email) => {\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return emailRegex.test(email);\n};",
-      "// Password strength validation\nconst validatePassword = (password) => {\n  const minLength = 8;\n  const hasUpperCase = /[A-Z]/.test(password);\n  const hasLowerCase = /[a-z]/.test(password);\n  const hasNumbers = /\\d/.test(password);\n  const hasNonalphas = /\\W/.test(password);\n  return password.length >= minLength && hasUpperCase && hasLowerCase && hasNumbers && hasNonalphas;\n};"
-    ];
 
-    setTestData(prev => ({
+    // Simulate GitHub scanning
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    const devCodeSnippets = [
+    "// Authentication service\nclass AuthService {\n  async register(email, password) {\n    const validation = this.validateInput(email, password);\n    if (!validation.isValid) throw new Error(validation.error);\n    return await this.createUser(email, password);\n  }\n}",
+    "// Email validation\nconst isValidEmail = (email) => {\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return emailRegex.test(email);\n};",
+    "// Password strength validation\nconst validatePassword = (password) => {\n  const minLength = 8;\n  const hasUpperCase = /[A-Z]/.test(password);\n  const hasLowerCase = /[a-z]/.test(password);\n  const hasNumbers = /\\d/.test(password);\n  const hasNonalphas = /\\W/.test(password);\n  return password.length >= minLength && hasUpperCase && hasLowerCase && hasNumbers && hasNonalphas;\n};"];
+
+
+    setTestData((prev) => ({
       ...prev,
       codeSnippets: devCodeSnippets
     }));
@@ -553,7 +553,7 @@ export function StoryBuilder({
         status: 'draft' as const,
         tags: []
       };
-      
+
       setStory(resetStory);
       setTestData({
         userInputs: [],
@@ -582,27 +582,27 @@ export function StoryBuilder({
       setRunMode('single');
       setSelectedModel('openai:gpt-5-nano');
       setIsEditingFromCompare(false);
-      
+
       clearVersions();
       setLastAutoSaveContent('');
-      
+
       if (autoSaveTimeoutRef.current) {
         clearTimeout(autoSaveTimeoutRef.current);
       }
       if (autoSaveIntervalRef.current) {
         clearInterval(autoSaveIntervalRef.current);
       }
-      
+
       // Notify parent of story reset
       onStoryUpdate?.(null);
-      
+
       onNewStory?.();
     } catch (error) {
       console.error("Error resetting story:", error);
       toast({
         title: "Reset Failed",
         description: "Failed to reset. Refreshing page...",
-        variant: "destructive",
+        variant: "destructive"
       });
       setTimeout(() => window.location.reload(), 1000);
     }
@@ -610,9 +610,9 @@ export function StoryBuilder({
 
   const handleNewStoryClick = () => {
     // Show confirmation dialog if there's any content in the current story
-    const hasContent = story.title.trim() || story.description.trim() || 
-                      story.acceptanceCriteria.length > 0 || rawInput.trim();
-    
+    const hasContent = story.title.trim() || story.description.trim() ||
+    story.acceptanceCriteria.length > 0 || rawInput.trim();
+
     if (hasContent) {
       setShowNewStoryConfirm(true);
     } else {
@@ -631,12 +631,12 @@ export function StoryBuilder({
 
   // Apply preset to populate inputs and reset results
   const applyPreset = () => {
-    const preset = PRESETS.find(p => p.id === selectedPreset);
+    const preset = PRESETS.find((p) => p.id === selectedPreset);
     if (!preset) {
       toast({
         title: "No Preset Selected",
         description: "Please select a preset first.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
@@ -668,18 +668,18 @@ export function StoryBuilder({
       description: "",
       acceptanceCriteria: [],
       storyPoints: 0,
-      status: "draft" as const,
+      status: "draft" as const
     }));
     setTestData({
       userInputs: [],
       edgeCases: [],
       apiResponses: [],
-      codeSnippets: [],
+      codeSnippets: []
     });
 
     toast({
       title: "Preset Applied",
-      description: `"${preset.name}" loaded. Click Generate to create the story.`,
+      description: `"${preset.name}" loaded. Click Generate to create the story.`
     });
   };
 
@@ -716,12 +716,12 @@ export function StoryBuilder({
 
   // Run preset: typewriter animation → pause → pulse button → auto-generate
   const runPreset = async (presetId: string) => {
-    const preset = PRESETS.find(p => p.id === presetId);
+    const preset = PRESETS.find((p) => p.id === presetId);
     if (!preset) {
       toast({
         title: "Preset Not Found",
         description: "Could not find the selected preset.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
@@ -743,7 +743,7 @@ export function StoryBuilder({
       description: "",
       acceptanceCriteria: [],
       storyPoints: 0,
-      status: "draft" as const,
+      status: "draft" as const
     }));
     setTestData({ userInputs: [], edgeCases: [], apiResponses: [], codeSnippets: [] });
 
@@ -771,11 +771,11 @@ export function StoryBuilder({
     setTypewriterActive(false);
 
     // --- Pause for 2 seconds ---
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise((r) => setTimeout(r, 2000));
 
     // --- Pulse the Generate button ---
     setGenerateButtonPulse(true);
-    await new Promise(r => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, 1000));
     setGenerateButtonPulse(false);
 
     // --- Auto-generate ---
@@ -790,20 +790,20 @@ export function StoryBuilder({
       onStoryGenerated?.();
 
       // Build request body directly from preset (NOT from React state)
-      const models = mode === 'compare'
-        ? (preset.models ?? ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'])
-        : [preset.models?.[0] ?? 'openai:gpt-5-nano'];
+      const models = mode === 'compare' ?
+      preset.models ?? ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'] :
+      [preset.models?.[0] ?? 'openai:gpt-5-nano'];
 
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: preset.rawInput,
-          project_settings: { 
+          project_settings: {
             customPrompt: preset.customPrompt ?? '',
-            perModelCustomPrompts: preset.perModelCustomPrompts,
+            perModelCustomPrompts: preset.perModelCustomPrompts
           },
           run_mode: mode,
-          models,
-        },
+          models
+        }
       });
 
       if (error) throw error;
@@ -865,14 +865,14 @@ export function StoryBuilder({
 
       toast({
         title: "Stories Generated",
-        description: `Generated ${data.runs.length} story run(s) from "${preset.name}".`,
+        description: `Generated ${data.runs.length} story run(s) from "${preset.name}".`
       });
     } catch (error) {
       console.error("Error running preset:", error);
       toast({
         title: "Generation Failed",
         description: "Failed to run preset. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsGenerating(false);
@@ -885,7 +885,7 @@ export function StoryBuilder({
   const handleEditVersion = (run: RunResponse) => {
     // Set active model to this run's model
     setActiveModelId(run.model_id);
-    
+
     // Populate the story form with this run's content
     const editedStory = {
       ...story,
@@ -895,13 +895,13 @@ export function StoryBuilder({
       storyPoints: 3,
       status: 'ready' as const
     };
-    
+
     setStory(editedStory);
     setOriginalTitle(editedStory.title);
     setOriginalDescription(editedStory.description);
     setDirtyCriteria(false);
     setIsEditingFromCompare(true);
-    
+
     // Save version noting edit started
     saveVersion({
       title: editedStory.title,
@@ -910,10 +910,10 @@ export function StoryBuilder({
       storyPoints: editedStory.storyPoints,
       testData
     }, `Editing ${run.model_id} version`);
-    
+
     toast({
       title: "Editing Version",
-      description: `Now editing the ${run.model_id} version. Changes are editable below.`,
+      description: `Now editing the ${run.model_id} version. Changes are editable below.`
     });
   };
 
@@ -932,56 +932,56 @@ export function StoryBuilder({
   // Fix DoR with AI
   const handleFixDoR = async (run: RunResponse) => {
     const runId = run.run_id;
-    setFixingDoRRunIds(prev => new Set(prev).add(runId));
+    setFixingDoRRunIds((prev) => new Set(prev).add(runId));
 
     try {
       const { data, error } = await supabase.functions.invoke('sb-fix-dor', {
         body: {
           final_story: run.final_story,
           fail_reasons: run.dor.fail_reasons,
-          model_id: run.model_id,
-        },
+          model_id: run.model_id
+        }
       });
 
       if (error) throw error;
       if (!data?.fixed_story) throw new Error('No fixed story returned');
 
       // Update the run in the runs array
-      setRuns(prev => prev.map(r => {
+      setRuns((prev) => prev.map((r) => {
         if (r.run_id !== runId) return r;
         return {
           ...r,
           final_story: data.fixed_story,
           dor: data.dor,
-          eval: data.eval,
+          eval: data.eval
         };
       }));
 
       // If single mode, also update editable story state
       if (runs.length === 1) {
-        setStory(prev => ({
+        setStory((prev) => ({
           ...prev,
           title: data.fixed_story.title,
           description: data.fixed_story.description,
-          acceptanceCriteria: data.fixed_story.acceptance_criteria || [],
+          acceptanceCriteria: data.fixed_story.acceptance_criteria || []
         }));
       }
 
       toast({
         title: data.dor.passed ? "DoR Fixed!" : "Partially Fixed",
-        description: data.dor.passed
-          ? "Acceptance criteria are now testable."
-          : "Some issues remain. You can try again or edit manually.",
+        description: data.dor.passed ?
+        "Acceptance criteria are now testable." :
+        "Some issues remain. You can try again or edit manually."
       });
     } catch (err) {
       console.error("Fix DoR failed:", err);
       toast({
         title: "Fix Failed",
         description: "Could not fix DoR. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
-      setFixingDoRRunIds(prev => {
+      setFixingDoRRunIds((prev) => {
         const next = new Set(prev);
         next.delete(runId);
         return next;
@@ -991,9 +991,9 @@ export function StoryBuilder({
 
   const restartStory = () => {
     if (!savedOriginalStory) return;
-    
+
     // Restore from saved original draft
-    setStory(prev => ({
+    setStory((prev) => ({
       ...prev,
       title: savedOriginalStory.title,
       description: savedOriginalStory.description,
@@ -1001,24 +1001,24 @@ export function StoryBuilder({
       storyPoints: savedOriginalStory.storyPoints,
       status: 'ready' as const
     }));
-    
+
     if (savedOriginalTestData) {
       setTestData({ ...savedOriginalTestData });
-      
+
       // Restore dev notes state if original had code snippets
       if (savedOriginalTestData.codeSnippets.length > 0) {
         setHasDevNotes(true);
         setDevNotesOpen(true);
       }
     }
-    
+
     // Reset dirty state since we're back to original
     setOriginalTitle(savedOriginalStory.title);
     setOriginalDescription(savedOriginalStory.description);
     setDirtyCriteria(false);
     setActiveModelId(null);
     setIsEditingFromCompare(false);
-    
+
     // Save a version noting the restart
     saveVersion({
       title: savedOriginalStory.title,
@@ -1027,10 +1027,10 @@ export function StoryBuilder({
       storyPoints: savedOriginalStory.storyPoints,
       testData: savedOriginalTestData
     }, "Restored to Original Draft");
-    
+
     toast({
       title: "Story Restored",
-      description: "Your story has been restored to its original generated draft.",
+      description: "Your story has been restored to its original generated draft."
     });
   };
 
@@ -1038,7 +1038,7 @@ export function StoryBuilder({
     const files = event.target.files;
     if (!files) return;
 
-    Array.from(files).forEach(file => {
+    Array.from(files).forEach((file) => {
       const newFile: UploadedFile = {
         id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
         name: file.name,
@@ -1047,7 +1047,7 @@ export function StoryBuilder({
         size: file.size,
         uploadDate: new Date()
       };
-      setUploadedFiles(prev => [...prev, newFile]);
+      setUploadedFiles((prev) => [...prev, newFile]);
     });
 
     if (fileInputRef.current) {
@@ -1056,12 +1056,12 @@ export function StoryBuilder({
   };
 
   const removeFile = (fileId: string) => {
-    setUploadedFiles(prev => prev.filter(f => f.id !== fileId));
+    setUploadedFiles((prev) => prev.filter((f) => f.id !== fileId));
   };
 
   const updateFileDescription = (fileId: string, description: string) => {
-    setUploadedFiles(prev => prev.map(f => 
-      f.id === fileId ? { ...f, description } : f
+    setUploadedFiles((prev) => prev.map((f) =>
+    f.id === fileId ? { ...f, description } : f
     ));
   };
 
@@ -1076,7 +1076,7 @@ export function StoryBuilder({
       story: { ...story },
       testData: { ...testData }
     });
-    
+
     let updatedStory = story;
     let updatedTestData = testData;
     let appliedField = '';
@@ -1128,7 +1128,7 @@ export function StoryBuilder({
       // Update story fields (title or description)
       const fieldName = typeof content === 'object' ? content.field : null;
       const suggestionValue = typeof content === 'object' ? content.suggestion : content;
-      
+
       if (fieldName === 'title') {
         updatedStory = {
           ...story,
@@ -1180,13 +1180,13 @@ export function StoryBuilder({
       };
       saveVersion(storyContent, "AI Refinement Applied");
       setLastAutoSaveContent(JSON.stringify(storyContent));
-      
+
       // Notify parent of story update
       onStoryUpdate?.(updatedStory);
-      
+
       toast({
         title: "Suggestion Applied",
-        description: "Story updated successfully.",
+        description: "Story updated successfully."
       });
     }
   }, [story, testData, saveVersion, setLastAutoSaveContent, onStoryUpdate, toast]);
@@ -1197,7 +1197,7 @@ export function StoryBuilder({
   };
 
   const handleRestoreVersion = useCallback((version: StoryVersion) => {
-    setStory(prev => ({
+    setStory((prev) => ({
       ...prev,
       title: version.title,
       description: version.description,
@@ -1216,23 +1216,23 @@ export function StoryBuilder({
 
     toast({
       title: "Version restored successfully",
-      description: `Restored: ${version.label}`,
+      description: `Restored: ${version.label}`
     });
   }, [toast]);
 
   const handleUndoSuggestion = useCallback(() => {
     if (!preUndoState) return;
-    
+
     setStory(preUndoState.story);
     setTestData(preUndoState.testData);
     setPreUndoState(null);
-    
+
     // Notify parent of story update
     onStoryUpdate?.(preUndoState.story);
-    
+
     toast({
       title: "Suggestion Undone",
-      description: "Reverted to previous state.",
+      description: "Reverted to previous state."
     });
   }, [preUndoState, onStoryUpdate, toast]);
 
@@ -1253,48 +1253,48 @@ export function StoryBuilder({
     };
     saveVersion(storyContent, "Manual Save");
     setLastAutoSaveContent(JSON.stringify(storyContent));
-    
+
     // Patch runs array when editing from compare view
     if (isEditingFromCompare && activeModelId) {
-      setRuns(prev => prev.map(r => 
-        r.model_id === activeModelId 
-          ? {
-              ...r,
-              final_story: {
-                ...r.final_story,
-                title: story.title,
-                description: story.description,
-                acceptance_criteria: story.acceptanceCriteria
-              }
-            }
-          : r
+      setRuns((prev) => prev.map((r) =>
+      r.model_id === activeModelId ?
+      {
+        ...r,
+        final_story: {
+          ...r.final_story,
+          title: story.title,
+          description: story.description,
+          acceptance_criteria: story.acceptanceCriteria
+        }
+      } :
+      r
       ));
     }
-    
+
     toast({
       title: "Version saved",
-      description: "Current story state has been saved",
+      description: "Current story state has been saved"
     });
   };
 
   const regenerateCriteria = async () => {
     setIsGenerating(true);
     // Simulate LLM call to regenerate criteria
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
     const newCriteria = [
-      `User can enter email and password on registration form`,
-      `System validates email format and password strength`,
-      `Verification email is sent upon successful registration`,
-      `User can complete registration by clicking verification link`,
-      `Error messages are displayed for invalid inputs`
-    ];
-    setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+    `User can enter email and password on registration form`,
+    `System validates email format and password strength`,
+    `Verification email is sent upon successful registration`,
+    `User can complete registration by clicking verification link`,
+    `Error messages are displayed for invalid inputs`];
+
+    setStory((prev) => ({ ...prev, acceptanceCriteria: newCriteria }));
     flashHighlight('acceptance-criteria');
     setIsGenerating(false);
     setDirtyCriteria(false);
   };
 
-  const StatusIcon = ({ status }: { status: string }) => {
+  const StatusIcon = ({ status }: {status: string;}) => {
     switch (status) {
       case 'ready':
         return <CheckCircle className="h-4 w-4 text-status-ready" />;
@@ -1311,16 +1311,16 @@ export function StoryBuilder({
     <>
       <SettingsModal
         isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
+        onClose={() => setIsSettingsOpen(false)} />
+      
       <NewStoryConfirmDialog
         isOpen={showNewStoryConfirm}
         onConfirm={handleConfirmNewStory}
-        onCancel={handleCancelNewStory}
-      />
+        onCancel={handleCancelNewStory} />
+      
       <div className="p-6 space-y-6 max-w-[900px] mx-auto">
       {/* Progress Header - Only show when story is generated */}
-      {storyGenerated && (
+      {storyGenerated &&
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <h2 className="text-2xl font-semibold">Story Builder</h2>
@@ -1328,62 +1328,62 @@ export function StoryBuilder({
               <StatusIcon status={story.status} />
               {story.status.replace('-', ' ')}
             </Badge>
-            {runMode === 'single' && (
-              <Badge 
-                variant={(activeModelId || selectedModel).includes('openai') ? 'default' : 'secondary'}
-                className="gap-1"
-              >
+            {runMode === 'single' &&
+            <Badge
+              variant={(activeModelId || selectedModel).includes('openai') ? 'default' : 'secondary'}
+              className="gap-1">
+              
                 <span className="text-xs font-normal opacity-70">Model:</span>
                 {activeModelId || selectedModel}
               </Badge>
-            )}
+            }
           </div>
           
           <div className="flex items-center gap-2">
             <Button
-              onClick={() => { setChatButtonPulse(false); onToggleChat?.(); }}
+              onClick={() => {setChatButtonPulse(false);onToggleChat?.();}}
               variant={showChat ? "default" : "outline"}
               className={cn("gap-2", chatButtonPulse && "animate-btn-glow")}
-              title="Open Story Refinement Chat"
-            >
+              title="Open Story Refinement Chat">
+              
               <MessageSquare className="h-4 w-4" />
               Chat
             </Button>
           </div>
         </div>
-      )}
+        }
 
       {/* Raw Input Zone */}
-      {showRawInput && (
+      {showRawInput &&
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Raw Input & File Upload</CardTitle>
+            <CardTitle className="text-lg">Step 1: Raw Input & File Upload</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
               <Label htmlFor="raw-input">Specifications & Requirements</Label>
-              <Textarea 
+              <Textarea
                 id="raw-input"
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
                 placeholder="Paste specs or click to upload reference files"
                 rows={4}
                 className="mt-2"
-                readOnly={typewriterActive}
-              />
+                readOnly={typewriterActive} />
+              
             </div>
 
             <div>
               <Label htmlFor="custom-prompt">Custom Prompt</Label>
-              <Textarea 
+              <Textarea
                 id="custom-prompt"
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
                 placeholder="Enter any specific instructions or tone for this story…"
                 rows={2}
                 className="mt-2"
-                readOnly={typewriterActive}
-              />
+                readOnly={typewriterActive} />
+              
             </div>
 
             <div>
@@ -1391,11 +1391,11 @@ export function StoryBuilder({
               <div className="mt-2 border-2 border-dashed border-muted rounded-lg p-4 text-center">
                 <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm text-muted-foreground mb-2">Drop PDFs, DOCs, or images here</p>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
-                  onClick={() => fileInputRef.current?.click()}
-                >
+                  onClick={() => fileInputRef.current?.click()}>
+                  
                   Browse Files
                 </Button>
                 <input
@@ -1404,46 +1404,46 @@ export function StoryBuilder({
                   multiple
                   accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"
                   onChange={handleFileUpload}
-                  className="hidden"
-                />
+                  className="hidden" />
+                
               </div>
             </div>
 
             {/* File Library */}
-            {uploadedFiles.length > 0 && (
-              <div>
+            {uploadedFiles.length > 0 &&
+            <div>
                 <Label>Uploaded Files</Label>
                 <div className="mt-2 space-y-2">
-                  {uploadedFiles.map((file) => (
-                    <div key={file.id} className="flex items-center gap-3 p-3 border rounded-lg">
+                  {uploadedFiles.map((file) =>
+                <div key={file.id} className="flex items-center gap-3 p-3 border rounded-lg">
                       <FileText className="h-4 w-4 text-muted-foreground" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium truncate">{file.name}</p>
                         <Input
-                          placeholder="Add description..."
-                          value={file.description}
-                          onChange={(e) => updateFileDescription(file.id, e.target.value)}
-                          className="text-xs mt-1"
-                        />
+                      placeholder="Add description..."
+                      value={file.description}
+                      onChange={(e) => updateFileDescription(file.id, e.target.value)}
+                      className="text-xs mt-1" />
+                    
                       </div>
                       <div className="flex items-center gap-1">
                         <Button variant="ghost" size="sm" title="Preview">
                           <Eye className="h-3 w-3" />
                         </Button>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={() => removeFile(file.id)}
-                          title="Delete"
-                        >
+                        <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeFile(file.id)}
+                      title="Delete">
+                      
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       </div>
                     </div>
-                  ))}
+                )}
                 </div>
               </div>
-            )}
+            }
 
 
             {/* Run Mode Toggle */}
@@ -1456,11 +1456,11 @@ export function StoryBuilder({
                     onClick={() => setRunMode('single')}
                     className={cn(
                       "px-3 py-1.5 text-sm font-medium rounded-l-md transition-colors",
-                      runMode === 'single' 
-                        ? "bg-primary text-primary-foreground" 
-                        : "hover:bg-muted"
-                    )}
-                  >
+                      runMode === 'single' ?
+                      "bg-primary text-primary-foreground" :
+                      "hover:bg-muted"
+                    )}>
+                    
                     Single
                   </button>
                   <button
@@ -1468,18 +1468,18 @@ export function StoryBuilder({
                     onClick={() => setRunMode('compare')}
                     className={cn(
                       "px-3 py-1.5 text-sm font-medium rounded-r-md transition-colors",
-                      runMode === 'compare' 
-                        ? "bg-primary text-primary-foreground" 
-                        : "hover:bg-muted"
-                    )}
-                  >
+                      runMode === 'compare' ?
+                      "bg-primary text-primary-foreground" :
+                      "hover:bg-muted"
+                    )}>
+                    
                     Compare
                   </button>
                 </div>
               </div>
 
-              {runMode === 'single' && (
-                <div className="flex items-center gap-2">
+              {runMode === 'single' &&
+              <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium">Model:</Label>
                   <Select value={selectedModel} onValueChange={setSelectedModel}>
                     <SelectTrigger className="w-[180px]">
@@ -1491,63 +1491,63 @@ export function StoryBuilder({
                     </SelectContent>
                   </Select>
                 </div>
-              )}
+              }
 
-              {runMode === 'compare' && (
-                <span className="text-xs text-muted-foreground">
+              {runMode === 'compare' &&
+              <span className="text-xs text-muted-foreground">
                   Comparing: OpenAI GPT-5 Nano vs Gemini 2.5 Flash Lite
                 </span>
-              )}
+              }
             </div>
 
-            <Button 
+            <Button
               ref={generateButtonRef}
-              onClick={generateStory} 
+              onClick={generateStory}
               variant={isGenerating ? "ai" : "default"}
               disabled={isGenerating || !rawInput.trim() || typewriterActive}
-              className={cn("w-full gap-2", generateButtonPulse && "animate-btn-glow")}
-            >
+              className={cn("w-full gap-2", generateButtonPulse && "animate-btn-glow")}>
+              
               {isGenerating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {isGenerating ? "Generating…" : "Generate User Story"}
             </Button>
           </CardContent>
         </Card>
-      )}
+        }
 
       {/* Loading overlay while generating */}
-      {storyGenerated && isGenerating && (
+      {storyGenerated && isGenerating &&
         <GeneratingOverlay />
-      )}
+        }
 
       {/* Compare View - Side by Side Panels (only show when not editing a version) */}
-      {storyGenerated && !isGenerating && runs.length === 2 && !isEditingFromCompare && (
+      {storyGenerated && !isGenerating && runs.length === 2 && !isEditingFromCompare &&
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">Compare Generated Stories</h3>
           <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
-            {runs.map((run) => (
-              <ComparePanel 
-                key={run.run_id} 
-                run={run} 
-                onEditVersion={handleEditVersion}
-                onViewInput={handleViewRunInput}
-                onFixWithAI={handleFixDoR}
-                isFixing={fixingDoRRunIds.has(run.run_id)}
-              />
-            ))}
+            {runs.map((run) =>
+            <ComparePanel
+              key={run.run_id}
+              run={run}
+              onEditVersion={handleEditVersion}
+              onViewInput={handleViewRunInput}
+              onFixWithAI={handleFixDoR}
+              isFixing={fixingDoRRunIds.has(run.run_id)} />
+
+            )}
           </div>
         </div>
-      )}
+        }
 
       {/* Editing from Compare View - Show editable form with Back button */}
-      {storyGenerated && runs.length === 2 && isEditingFromCompare && (
+      {storyGenerated && runs.length === 2 && isEditingFromCompare &&
         <div className="grid gap-6 grid-cols-1">
           {/* Back to Compare button */}
-          <Button 
-            variant="outline" 
-            size="sm" 
+          <Button
+            variant="outline"
+            size="sm"
             onClick={handleBackToCompare}
-            className="w-fit gap-2"
-          >
+            className="w-fit gap-2">
+            
             <ArrowLeft className="h-4 w-4" />
             Back to Compare
           </Button>
@@ -1558,66 +1558,66 @@ export function StoryBuilder({
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 User Story Details
-                {activeModelId && (
+                {activeModelId &&
                   <Badge variant="outline" className="text-xs">
                     Editing: {activeModelId}
                   </Badge>
-                )}
+                  }
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="story-title">Title</Label>
-                <Input 
-                  id="story-title"
-                  value={story.title}
-                  onChange={(e) => setStory(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="Enter story title..."
-                  className={cn(
-                    highlightedContent?.field === 'story-title' && "text-highlight-applied"
-                  )}
-                />
+                <Input
+                    id="story-title"
+                    value={story.title}
+                    onChange={(e) => setStory((prev) => ({ ...prev, title: e.target.value }))}
+                    placeholder="Enter story title..."
+                    className={cn(
+                      highlightedContent?.field === 'story-title' && "text-highlight-applied"
+                    )} />
+                  
               </div>
               
               <div>
                 <Label htmlFor="story-description">Description</Label>
-                <Textarea 
-                  id="story-description"
-                  value={story.description}
-                  onChange={(e) => setStory(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="As a [user], I want [goal] so that [benefit]..."
-                  rows={3}
-                  className={cn(
-                    highlightedContent?.field === 'story-description' && "text-highlight-applied"
-                  )}
-                />
+                <Textarea
+                    id="story-description"
+                    value={story.description}
+                    onChange={(e) => setStory((prev) => ({ ...prev, description: e.target.value }))}
+                    placeholder="As a [user], I want [goal] so that [benefit]..."
+                    rows={3}
+                    className={cn(
+                      highlightedContent?.field === 'story-description' && "text-highlight-applied"
+                    )} />
+                  
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
                   <Label htmlFor="story-points">Story Points</Label>
-                  <Select value={story.storyPoints.toString()} onValueChange={(value) => setStory(prev => ({ ...prev, storyPoints: parseInt(value) }))}>
+                  <Select value={story.storyPoints.toString()} onValueChange={(value) => setStory((prev) => ({ ...prev, storyPoints: parseInt(value) }))}>
                     <SelectTrigger className={cn(
-                      "w-24",
-                      highlightedContent?.field === 'story-points' && "text-highlight-applied"
-                    )}>
+                        "w-24",
+                        highlightedContent?.field === 'story-points' && "text-highlight-applied"
+                      )}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {[0, 1, 2, 3, 5, 8, 13].map(points => (
+                      {[0, 1, 2, 3, 5, 8, 13].map((points) =>
                         <SelectItem key={points} value={points.toString()}>{points}</SelectItem>
-                      ))}
+                        )}
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSaveManual}
-                  className="gap-2"
-                  disabled={!story.title}
-                >
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSaveManual}
+                    className="gap-2"
+                    disabled={!story.title}>
+                    
                   <History className="h-3 w-3" />
                   Save Version
                 </Button>
@@ -1633,33 +1633,33 @@ export function StoryBuilder({
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Label>Acceptance Criteria</Label>
-                    {dirtyCriteria && (
+                    {dirtyCriteria &&
                       <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
                         ⚠️
                       </Badge>
-                    )}
+                      }
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={regenerateCriteria}
-                      className="gap-1 text-xs"
-                      title="Refresh acceptance criteria based on current Title & Description"
-                      disabled={isGenerating}
-                    >
+                        variant="ghost"
+                        size="sm"
+                        onClick={regenerateCriteria}
+                        className="gap-1 text-xs"
+                        title="Refresh acceptance criteria based on current Title & Description"
+                        disabled={isGenerating}>
+                        
                       <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
                       Regenerate
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setStory(prev => ({ 
-                        ...prev, 
-                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
-                      }))}
-                      className="gap-1 text-xs"
-                    >
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setStory((prev) => ({
+                          ...prev,
+                          acceptanceCriteria: [...prev.acceptanceCriteria, ""]
+                        }))}
+                        className="gap-1 text-xs">
+                        
                       <Plus className="h-3 w-3" />
                       Add
                     </Button>
@@ -1668,7 +1668,7 @@ export function StoryBuilder({
               </CardHeader>
               <CardContent className="pt-2">
                 <div className="space-y-2">
-                  {story.acceptanceCriteria.map((criterion, index) => (
+                  {story.acceptanceCriteria.map((criterion, index) =>
                     <div key={index} className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
                       <AutoResizeTextarea
@@ -1676,59 +1676,59 @@ export function StoryBuilder({
                         onChange={(e) => {
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          setStory((prev) => ({ ...prev, acceptanceCriteria: newCriteria }));
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
                           "text-sm flex-1 min-h-[2.5rem] resize-none overflow-hidden",
-                          highlightedContent?.field === 'acceptance-criteria' && 
-                          highlightedContent?.index === index && 
+                          highlightedContent?.field === 'acceptance-criteria' &&
+                          highlightedContent?.index === index &&
                           "text-highlight-applied"
                         )}
-                        rows={1}
-                      />
+                        rows={1} />
+                      
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => {
                           const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          setStory((prev) => ({ ...prev, acceptanceCriteria: newCriteria }));
                         }}
-                        className="p-1 h-8 w-8"
-                      >
+                        className="p-1 h-8 w-8">
+                        
                         <Minus className="h-3 w-3" />
                       </Button>
                     </div>
-                  ))}
-                  {story.acceptanceCriteria.length === 0 && (
+                    )}
+                  {story.acceptanceCriteria.length === 0 &&
                     <p className="text-sm text-muted-foreground italic">
                       No acceptance criteria. Click "Add" to add one.
                     </p>
-                  )}
+                    }
                 </div>
               </CardContent>
             </Card>
 
             {/* Governance Evaluation */}
             {(() => {
-              const activeRun = runs.find(r => r.model_id === activeModelId);
-              return activeRun?.eval && activeRun?.dor ? (
+                const activeRun = runs.find((r) => r.model_id === activeModelId);
+                return activeRun?.eval && activeRun?.dor ?
                 <GovernanceEvalCard
                   evalResult={activeRun.eval}
                   dor={activeRun.dor}
                   acceptanceCriteria={story.acceptanceCriteria}
                   onImproveWeakCriteria={activeRun.dor && !activeRun.dor.passed ? () => handleFixDoR(activeRun) : undefined}
-                  isFixing={fixingDoRRunIds.has(activeRun.run_id)}
-                />
-              ) : null;
-            })()}
+                  isFixing={fixingDoRRunIds.has(activeRun.run_id)} /> :
+
+                null;
+              })()}
           </div>
         </div>
         </div>
-      )}
+        }
 
       {/* Single Story View - Only show story sections after generation when single run */}
-      {storyGenerated && runs.length === 1 && (
+      {storyGenerated && runs.length === 1 &&
         <div className="grid gap-6 grid-cols-1">
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
@@ -1739,56 +1739,56 @@ export function StoryBuilder({
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="story-title">Title</Label>
-                <Input 
-                  id="story-title"
-                  value={story.title}
-                  onChange={(e) => setStory(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="Enter story title..."
-                  className={cn(
-                    highlightedContent?.field === 'story-title' && "text-highlight-applied"
-                  )}
-                />
+                <Input
+                    id="story-title"
+                    value={story.title}
+                    onChange={(e) => setStory((prev) => ({ ...prev, title: e.target.value }))}
+                    placeholder="Enter story title..."
+                    className={cn(
+                      highlightedContent?.field === 'story-title' && "text-highlight-applied"
+                    )} />
+                  
               </div>
               
               <div>
                 <Label htmlFor="story-description">Description</Label>
-                <Textarea 
-                  id="story-description"
-                  value={story.description}
-                  onChange={(e) => setStory(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="As a [user], I want [goal] so that [benefit]..."
-                  rows={3}
-                  className={cn(
-                    highlightedContent?.field === 'story-description' && "text-highlight-applied"
-                  )}
-                />
+                <Textarea
+                    id="story-description"
+                    value={story.description}
+                    onChange={(e) => setStory((prev) => ({ ...prev, description: e.target.value }))}
+                    placeholder="As a [user], I want [goal] so that [benefit]..."
+                    rows={3}
+                    className={cn(
+                      highlightedContent?.field === 'story-description' && "text-highlight-applied"
+                    )} />
+                  
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
                   <Label htmlFor="story-points">Story Points</Label>
-                  <Select value={story.storyPoints.toString()} onValueChange={(value) => setStory(prev => ({ ...prev, storyPoints: parseInt(value) }))}>
+                  <Select value={story.storyPoints.toString()} onValueChange={(value) => setStory((prev) => ({ ...prev, storyPoints: parseInt(value) }))}>
                     <SelectTrigger className={cn(
-                      "w-24",
-                      highlightedContent?.field === 'story-points' && "text-highlight-applied"
-                    )}>
+                        "w-24",
+                        highlightedContent?.field === 'story-points' && "text-highlight-applied"
+                      )}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {[0, 1, 2, 3, 5, 8, 13].map(points => (
+                      {[0, 1, 2, 3, 5, 8, 13].map((points) =>
                         <SelectItem key={points} value={points.toString()}>{points}</SelectItem>
-                      ))}
+                        )}
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSaveManual}
-                  className="gap-2"
-                  disabled={!story.title}
-                >
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSaveManual}
+                    className="gap-2"
+                    disabled={!story.title}>
+                    
                   <History className="h-3 w-3" />
                   Save Version
                 </Button>
@@ -1804,33 +1804,33 @@ export function StoryBuilder({
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Label>Acceptance Criteria</Label>
-                    {dirtyCriteria && (
+                    {dirtyCriteria &&
                       <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
                         ⚠️
                       </Badge>
-                    )}
+                      }
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={regenerateCriteria}
-                      className="gap-1 text-xs"
-                      title="Refresh acceptance criteria based on current Title & Description"
-                      disabled={isGenerating}
-                    >
+                        variant="ghost"
+                        size="sm"
+                        onClick={regenerateCriteria}
+                        className="gap-1 text-xs"
+                        title="Refresh acceptance criteria based on current Title & Description"
+                        disabled={isGenerating}>
+                        
                       <RefreshCw className={cn("h-4 w-4", isGenerating && "animate-spin")} />
                       Regenerate
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setStory(prev => ({ 
-                        ...prev, 
-                        acceptanceCriteria: [...prev.acceptanceCriteria, ""] 
-                      }))}
-                      className="gap-1 text-xs"
-                    >
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setStory((prev) => ({
+                          ...prev,
+                          acceptanceCriteria: [...prev.acceptanceCriteria, ""]
+                        }))}
+                        className="gap-1 text-xs">
+                        
                       <Plus className="h-3 w-3" />
                       Add
                     </Button>
@@ -1839,7 +1839,7 @@ export function StoryBuilder({
               </CardHeader>
               <CardContent className="pt-2">
                 <div className="space-y-2">
-                  {story.acceptanceCriteria.map((criterion, index) => (
+                  {story.acceptanceCriteria.map((criterion, index) =>
                     <div key={index} className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-status-ready flex-shrink-0 mt-2.5" />
                       <AutoResizeTextarea
@@ -1847,63 +1847,63 @@ export function StoryBuilder({
                         onChange={(e) => {
                           const newCriteria = [...story.acceptanceCriteria];
                           newCriteria[index] = e.target.value;
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          setStory((prev) => ({ ...prev, acceptanceCriteria: newCriteria }));
                         }}
                         placeholder="Enter acceptance criterion..."
                         className={cn(
                           "text-sm flex-1 min-h-[2.5rem] resize-none overflow-hidden",
-                          highlightedContent?.field === 'acceptance-criteria' && 
-                          highlightedContent?.index === index && 
+                          highlightedContent?.field === 'acceptance-criteria' &&
+                          highlightedContent?.index === index &&
                           "text-highlight-applied"
                         )}
-                        rows={1}
-                      />
+                        rows={1} />
+                      
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => {
                           const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
-                          setStory(prev => ({ ...prev, acceptanceCriteria: newCriteria }));
+                          setStory((prev) => ({ ...prev, acceptanceCriteria: newCriteria }));
                         }}
-                        className="p-1 h-8 w-8"
-                      >
+                        className="p-1 h-8 w-8">
+                        
                         <Minus className="h-3 w-3" />
                       </Button>
                     </div>
-                  ))}
-                  {story.acceptanceCriteria.length === 0 && (
+                    )}
+                  {story.acceptanceCriteria.length === 0 &&
                     <p className="text-sm text-muted-foreground italic">
                       Generate a story or click "Add" to add acceptance criteria
                     </p>
-                  )}
+                    }
                 </div>
               </CardContent>
             </Card>
 
             {/* Governance Evaluation */}
-            {runs[0]?.eval && runs[0]?.dor && (
+            {runs[0]?.eval && runs[0]?.dor &&
               <GovernanceEvalCard
                 evalResult={runs[0].eval}
                 dor={runs[0].dor}
                 acceptanceCriteria={story.acceptanceCriteria}
                 onImproveWeakCriteria={!runs[0].dor.passed ? () => handleFixDoR(runs[0]) : undefined}
-                isFixing={fixingDoRRunIds.has(runs[0].run_id)}
-              />
-            )}
+                isFixing={fixingDoRRunIds.has(runs[0].run_id)} />
+
+              }
           </div>
 
           {/* View Run Input Button - Always shown */}
-          {runs[0] && (
-            <Button 
-              variant="outline" 
-              size="sm" 
+          {runs[0] &&
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => handleViewRunInput(runs[0])}
-              className="w-fit gap-2"
-            >
+              className="w-fit gap-2">
+              
               <Eye className="h-4 w-4" />
               View Run Input
             </Button>
-          )}
+            }
 
           {/* Developer Notes - Always Visible */}
           <Collapsible open={devNotesOpen} onOpenChange={setDevNotesOpen}>
@@ -1914,24 +1914,24 @@ export function StoryBuilder({
                     <CardTitle className="text-lg flex items-center gap-2">
                       <Code className="h-5 w-5" />
                       Developer Notes
-                      {hasDevNotes && (
+                      {hasDevNotes &&
                         <Badge variant="outline" className="gap-1">
                           <GitBranch className="h-3 w-3" />
                           From GitHub
                         </Badge>
-                      )}
+                        }
                     </CardTitle>
                     <div className="flex items-center gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          generateDevNotes();
-                        }}
-                        disabled={isGeneratingDevNotes}
-                        className="gap-2"
-                      >
+                      <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            generateDevNotes();
+                          }}
+                          disabled={isGeneratingDevNotes}
+                          className="gap-2">
+                          
                         {isGeneratingDevNotes ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Code className="h-3 w-3" />}
                         {isGeneratingDevNotes ? "Scanning GitHub..." : "Generate Dev Notes"}
                       </Button>
@@ -1942,33 +1942,33 @@ export function StoryBuilder({
               </CardHeader>
               <CollapsibleContent>
                 <CardContent className="space-y-4">
-                  {hasDevNotes ? (
+                  {hasDevNotes ?
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="font-medium text-sm">Relevant Code Snippets</h4>
-                        <Button 
-                          variant="ghost" 
+                        <Button
+                          variant="ghost"
                           size="sm"
                           onClick={() => refreshTestData('codeSnippets')}
-                          className="gap-1"
-                        >
+                          className="gap-1">
+                          
                           <RefreshCw className="h-3 w-3" />
                           Refresh
                         </Button>
                       </div>
                       <div className="space-y-2">
-                        {testData.codeSnippets.map((snippet, index) => (
-                          <div key={index} className="bg-muted p-3 rounded-md">
+                        {testData.codeSnippets.map((snippet, index) =>
+                        <div key={index} className="bg-muted p-3 rounded-md">
                             <pre className="text-xs overflow-x-auto whitespace-pre-wrap">{snippet}</pre>
                           </div>
-                        ))}
+                        )}
                       </div>
-                    </div>
-                  ) : (
+                    </div> :
+
                     <p className="text-sm text-muted-foreground italic">
                       Generate developer notes to see relevant code snippets and technical context
                     </p>
-                  )}
+                    }
                 </CardContent>
               </CollapsibleContent>
             </Card>
@@ -2003,11 +2003,11 @@ export function StoryBuilder({
                 </div>
               </div>
               
-              <Button 
-                variant="accent" 
-                className="w-full gap-2"
-                disabled={!story.title}
-              >
+              <Button
+                  variant="accent"
+                  className="w-full gap-2"
+                  disabled={!story.title}>
+                  
                 <Send className="h-4 w-4" />
                 {story.title ? "Push to Azure DevOps" : "Generate story first"}
               </Button>
@@ -2015,17 +2015,17 @@ export function StoryBuilder({
           </Card>
         </div>
         </div>
-      )}
+        }
 
       {/* Run Input Modal */}
-      <RunInputModal 
-        open={runInputModalOpen}
-        onOpenChange={setRunInputModalOpen}
-        modelId={selectedRunForInput?.model_id ?? ''}
-        debug={selectedRunForInput?.debug}
-      />
+      <RunInputModal
+          open={runInputModalOpen}
+          onOpenChange={setRunInputModalOpen}
+          modelId={selectedRunForInput?.model_id ?? ''}
+          debug={selectedRunForInput?.debug} />
+        
       </div>
 
-    </>
-  );
+    </>);
+
 }
