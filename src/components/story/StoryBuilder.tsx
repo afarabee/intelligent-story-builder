@@ -1930,7 +1930,7 @@ export function StoryBuilder({
                             generateDevNotes();
                           }}
                           disabled={isGeneratingDevNotes}
-                          className="gap-2">
+                          className="gap-2 bg-primary text-primary-foreground">
                           
                         {isGeneratingDevNotes ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Code className="h-3 w-3" />}
                         {isGeneratingDevNotes ? "Scanning GitHub..." : "Generate Dev Notes"}
