@@ -1734,7 +1734,7 @@ export function StoryBuilder({
           <div className="space-y-6 col-span-1">
             <Card>
             <CardHeader>
-              <CardTitle className="text-lg">User Story Details</CardTitle>
+              <CardTitle className="text-lg">Step 3: Complete User Story Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
