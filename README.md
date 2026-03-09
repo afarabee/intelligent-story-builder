@@ -247,6 +247,20 @@ Stories are stored as JSONB with nested `dor`, `eval`, and `debug` objects.
 
 ---
 
+## ⚡ Quick Setup
+
+No install required — just open the live app:
+
+👉 **[Launch Story Builder](https://intelligent-story-builder.lovable.app)**
+
+Or clone and run locally in one command:
+
+```bash
+git clone https://github.com/afarabee/increment-plan-builder.git && cd increment-plan-builder && npm i && npm run dev
+```
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
