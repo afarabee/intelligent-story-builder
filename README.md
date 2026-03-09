@@ -60,7 +60,7 @@ This separation is intentional and critical for responsible AI systems.
 Lovable UI (React + Vite)
        |
        v
-Supabase Edge Function (sb-run)
+Supabase Edge Function (sb-run / sb-fix-dor)
        |
        v
 Lovable AI Gateway
@@ -78,15 +78,25 @@ LLMs (OpenAI / Gemini)
 * Side-by-side comparison views
 * DoR status cards and eval scorecards
 * Debug tools (View Run Input modal)
+* Preset scenarios for quick testing
+* Prompt version management
+* Auto-resizing textareas with ResizeObserver
 
-#### Edge Function (sb-run)
+#### Edge Functions
 
+**sb-run** — Primary generation pipeline:
 * Orchestration of story generation runs
 * Prompt template filling and LLM calls
 * Testability heuristic evaluation
 * DoR gating logic
 * Eval scoring (5 dimensions)
 * Persistence to Supabase tables
+
+**sb-fix-dor** — DoR repair pipeline:
+* Takes a story with DoR failure reasons
+* Uses LLM to rewrite untestable acceptance criteria
+* Re-validates and re-evaluates the fixed story
+* Enforces title/description unchanged, AC count 3–7
 
 #### Lovable AI Gateway
 
@@ -101,7 +111,7 @@ LLMs (OpenAI / Gemini)
 ### Story Generation
 
 * Accepts role/goal/benefit inputs
-* Generates structured user stories with 3-7 acceptance criteria
+* Generates structured user stories with 3–7 acceptance criteria
 * Uses tool-calling with JSON schema for reliable output
 * Includes validation and repair loop for malformed responses
 
@@ -111,10 +121,11 @@ LLMs (OpenAI / Gemini)
 * 8 testability patterns (action verbs, conditionals, state changes, etc.)
 * Pass/fail status with detailed breakdown
 * `testability_debug` payload for transparency
+* **Fix DoR** action to auto-repair untestable criteria via LLM
 
 ### Evaluations
 
-5 scoring dimensions (1-5 scale):
+5 scoring dimensions (1–5 scale):
 
 | Dimension | What it measures |
 |-----------|-----------------|
@@ -131,6 +142,19 @@ Each dimension includes explanations and flagged items.
 * Side-by-side OpenAI vs Gemini output
 * Synchronized DoR and eval results
 * Visual diff for quick comparison
+
+### Preset Scenarios
+
+* Curated presets for login/auth evaluation scenarios
+* High/medium/low quality variants
+* Compare presets for side-by-side model testing
+* One-click run from sidebar
+
+### Prompt Version Management
+
+* Versioned prompt templates stored in database
+* Active version selection from sidebar
+* Create and view prompt versions in-app
 
 ### Debug Tools
 
@@ -162,8 +186,8 @@ Key implementation details:
 
 | # | Pattern | Example |
 |---|---------|---------|
-| 1 | Action-verb prefixes | "User can...", "System shall..." |
-| 2 | Conditional/temporal | "When...", "If...", "After..." |
+| 1 | Action-verb prefixes | "User can…", "System shall…" |
+| 2 | Conditional/temporal | "When…", "If…", "After…" |
 | 3 | Action-oriented verbs | "Click", "Submit", "Navigate" |
 | 4 | Security constraints | "HTTPS", "encrypted", "HttpOnly" |
 | 5 | Performance bounds | "within 2 seconds", "< 500ms" |
@@ -182,9 +206,14 @@ dor.fail_reasons = testabilityDebug.passed ? [] : ["Less than half of acceptance
 dor.testability_debug = testabilityDebug;
 ```
 
+### UI Resilience
+
+* **AutoResizeTextarea**: Uses `ResizeObserver` to recalculate height when container width changes (e.g., sidebar open/close transitions)
+* **Chat toggle**: Opens fully expanded in one click (no redundant collapse state)
+
 ---
 
-## 🗄 Data Model (Supabase)
+## 🗄 Data Model
 
 Tables prefixed with `sb_` (Story Builder scope):
 
@@ -206,10 +235,15 @@ Stories are stored as JSONB with nested `dor`, `eval`, and `debug` objects.
 | Component | Purpose |
 |-----------|---------|
 | `StoryBuilder` | Main generation interface with model selection |
+| `StoryGenerator` | Page orchestrator wiring sidebar, chat, and builder |
 | `DoRStatusCard` | Pass/fail badge with testability breakdown |
 | `RunEvaluationCard` | 5-dimension eval scorecard with explanations |
+| `GovernanceEvalCard` | Governance-level eval summary |
 | `ComparePanel` | Side-by-side model comparison view |
 | `RunInputModal` | Debug modal (Messages + Payload tabs) |
+| `ProjectSidebar` | Presets, prompt versions, version history |
+| `ChatPanel` | AI refinement chat with collapsible sidebar |
+| `GeneratingOverlay` | Loading state during story generation |
 
 ---
 
@@ -218,7 +252,7 @@ Stories are stored as JSONB with nested `dor`, `eval`, and `debug` objects.
 ### Prerequisites
 
 * Node.js 18+
-* Lovable Cloud project (provides Supabase backend)
+* Lovable Cloud project (provides backend)
 
 ### Local Development
 
@@ -238,6 +272,14 @@ npm run dev
 4. Check DoR status card for pass/fail
 5. Review eval scores and flagged items
 6. Use "View Input" to inspect debug payload
+7. Try "Fix DoR" on failing stories to auto-repair
+
+### Using Presets
+
+1. Open the sidebar
+2. Select a preset scenario (e.g., "High Quality Login")
+3. Click Run to auto-fill inputs and generate
+4. Use Compare presets for side-by-side model output
 
 ### Verifying Deployment
 
@@ -265,10 +307,15 @@ This repo is safe to be **public**.
 
 * Story generation via OpenAI/Gemini
 * DoR gating with testability heuristics
+* DoR auto-fix via LLM rewrite
 * 5-dimension eval scoring
 * Side-by-side model comparison
 * Debug tools (View Run Input)
 * Build versioning for deployment verification
+* Preset scenarios for quick testing
+* Prompt version management
+* Auto-resizing textareas with layout awareness
+* Version history with restore/diff
 
 ### Planned 🔜
 
