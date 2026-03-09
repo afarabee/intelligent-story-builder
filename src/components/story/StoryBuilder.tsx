@@ -1933,7 +1933,7 @@ export function StoryBuilder({
                           className="gap-2 bg-primary text-primary-foreground">
                           
                         {isGeneratingDevNotes ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Code className="h-3 w-3" />}
-                        {isGeneratingDevNotes ? "Scanning GitHub..." : "Generate Dev Notes"}
+                        {isGeneratingDevNotes ? "Scanning GitHub..." : "< > Step 6: Generate Dev Notes"}
                       </Button>
                       {devNotesOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </div>
