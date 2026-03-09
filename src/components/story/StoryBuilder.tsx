@@ -1803,7 +1803,7 @@ export function StoryBuilder({
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Label>Acceptance Criteria</Label>
+                    <Label>Step 4: Finalize Acceptance Criteria</Label>
                     {dirtyCriteria &&
                       <Badge variant="outline" title="Criteria may be out of sync" className="text-xs">
                         ⚠️
