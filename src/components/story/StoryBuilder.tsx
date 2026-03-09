@@ -1508,7 +1508,7 @@ export function StoryBuilder({
               className={cn("w-full gap-2", generateButtonPulse && "animate-btn-glow")}>
               
               {isGenerating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              {isGenerating ? "Generating…" : "Generate User Story"}
+              {isGenerating ? "Generating…" : "Step 2: Generate User Story"}
             </Button>
           </CardContent>
         </Card>
