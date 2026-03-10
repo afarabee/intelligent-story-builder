@@ -126,6 +126,17 @@ const StoryGenerator = () => {
     setShowSidebar(prev => !prev);
   };
 
+  const handleDismissGettingStarted = () => {
+    setShowGettingStarted(false);
+    localStorage.setItem('gettingStartedDismissed', 'true');
+  };
+
+  const handleShowGettingStarted = () => {
+    setShowGettingStarted(true);
+    localStorage.removeItem('gettingStartedDismissed');
+    document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleApplySuggestion = (type: string, content: any) => {
     if (applySuggestionRef.current) {
       applySuggestionRef.current(type, content);
