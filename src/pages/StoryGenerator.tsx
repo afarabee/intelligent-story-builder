@@ -254,6 +254,8 @@ const StoryGenerator = () => {
           runPresetRef.current = runPreset;
           setPresetHandlersReady(true);
         }}
+        showGettingStarted={showGettingStarted}
+        onDismissGettingStarted={handleDismissGettingStarted}
       />
 
       {/* Prompt Version Modals */}
