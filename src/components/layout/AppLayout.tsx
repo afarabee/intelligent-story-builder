@@ -7,7 +7,8 @@ import {
   FileText, 
   Zap,
   FlaskConical,
-  PanelLeft
+  PanelLeft,
+  HelpCircle
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
