@@ -32,7 +32,8 @@ export default function AppLayout({
   showChat = false,
   chatCollapsed = true,
   showSidebar = true,
-  onToggleSidebar
+  onToggleSidebar,
+  onShowGettingStarted
 }: AppLayoutProps) {
   const [currentProject] = useState("E-commerce Platform");
   const [connectionStatus] = useState({
