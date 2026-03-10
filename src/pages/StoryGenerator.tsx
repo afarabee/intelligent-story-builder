@@ -44,6 +44,7 @@ const StoryGenerator = () => {
   const [selectedPromptVersionId, setSelectedPromptVersionId] = useState<string>('');
   const [viewPromptModalOpen, setViewPromptModalOpen] = useState(false);
   const [createPromptModalOpen, setCreatePromptModalOpen] = useState(false);
+  const [showGettingStarted, setShowGettingStarted] = useState(() => !localStorage.getItem('gettingStartedDismissed'));
 
   // Fetch prompt versions on mount
   useEffect(() => {
