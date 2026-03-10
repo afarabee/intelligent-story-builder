@@ -87,6 +87,20 @@ export default function AppLayout({
 
           {/* Action Buttons */}
           <div className="flex items-center gap-1">
+            {onShowGettingStarted && (
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon-sm" title="Show Getting Started guide" onClick={onShowGettingStarted}>
+                      <HelpCircle className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    <p className="text-sm">Show Getting Started guide</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
             {sidebarContent && onToggleSidebar && (
               <Button variant="ghost" size="icon-sm" title={showSidebar ? "Hide Sidebar" : "Show Sidebar"} onClick={onToggleSidebar}>
                 <PanelLeft className="h-4 w-4" />

@@ -127,6 +127,18 @@ const StoryGenerator = () => {
     setShowSidebar(prev => !prev);
   };
 
+  const handleDismissGettingStarted = () => {
+    setShowGettingStarted(false);
+    localStorage.setItem(GETTING_STARTED_KEY, 'true');
+  };
+
+  const handleShowGettingStarted = () => {
+    setShowGettingStarted(true);
+    localStorage.removeItem(GETTING_STARTED_KEY);
+    // Scroll to top so the panel is visible
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleApplySuggestion = (type: string, content: any) => {
     if (applySuggestionRef.current) {
       applySuggestionRef.current(type, content);
