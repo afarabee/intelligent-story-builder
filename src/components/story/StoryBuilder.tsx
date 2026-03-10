@@ -47,6 +47,7 @@ import { ComparePanel } from "./ComparePanel";
 import { RunEvaluationCard } from "./RunEvaluationCard";
 import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
+import { GettingStartedPanel } from "./GettingStartedPanel";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
 
