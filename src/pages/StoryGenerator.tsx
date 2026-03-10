@@ -245,6 +245,8 @@ const StoryGenerator = () => {
         onSetNewStoryHandler={(newStoryHandler) => {
           newStoryRef.current = newStoryHandler;
         }}
+        showGettingStarted={showGettingStarted}
+        onDismissGettingStarted={handleDismissGettingStarted}
         onSetPresetHandlers={(currentPreset, presetChange, applyPreset, runPreset) => {
           setSelectedPreset(currentPreset);
           presetChangeRef.current = presetChange;

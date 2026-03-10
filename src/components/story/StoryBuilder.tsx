@@ -168,6 +168,8 @@ interface StoryBuilderProps {
   onApplyPreset: () => void,
   onRunPreset: (presetId: string) => void)
   => void;
+  showGettingStarted?: boolean;
+  onDismissGettingStarted?: () => void;
 }
 
 export function StoryBuilder({
