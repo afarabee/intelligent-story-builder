@@ -49,6 +49,7 @@ import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
+import { GettingStartedPanel } from "./GettingStartedPanel";
 
 // Auto-resizing textarea that adjusts height on mount and when value changes
 const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<typeof Textarea>>(
