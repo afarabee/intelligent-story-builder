@@ -22,6 +22,7 @@ interface AppLayoutProps {
   chatCollapsed?: boolean;
   showSidebar?: boolean;
   onToggleSidebar?: () => void;
+  onShowGettingStarted?: () => void;
 }
 
 export default function AppLayout({ 
