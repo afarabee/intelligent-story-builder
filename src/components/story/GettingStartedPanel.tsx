@@ -10,7 +10,7 @@ interface GettingStartedPanelProps {
 export function GettingStartedPanel({ isOpen = false, onDismiss }: GettingStartedPanelProps) {
   return (
     <Collapsible open={isOpen}>
-      <CollapsibleContent>
+      <CollapsibleContent className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-5">
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
