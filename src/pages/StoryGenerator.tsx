@@ -227,6 +227,7 @@ const StoryGenerator = () => {
       chatCollapsed={chatCollapsed}
       showSidebar={showSidebar}
       onToggleSidebar={handleToggleSidebar}
+      onShowGettingStarted={handleShowGettingStarted}
     >
       <StoryBuilder 
         storyGenerated={storyGenerated}
