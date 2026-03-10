@@ -49,6 +49,7 @@ import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
+import { GettingStartedPanel } from "./GettingStartedPanel";
 
 // Auto-resizing textarea that adjusts height on mount and when value changes
 const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<typeof Textarea>>(
@@ -168,6 +169,8 @@ interface StoryBuilderProps {
   onApplyPreset: () => void,
   onRunPreset: (presetId: string) => void)
   => void;
+  showGettingStarted?: boolean;
+  onDismissGettingStarted?: () => void;
 }
 
 export function StoryBuilder({
@@ -181,7 +184,9 @@ export function StoryBuilder({
   onVersionsChange,
   onSetNewStoryHandler,
   onStoryUpdate,
-  onSetPresetHandlers
+  onSetPresetHandlers,
+  showGettingStarted = false,
+  onDismissGettingStarted
 }: StoryBuilderProps = {}) {
   const { toast } = useToast();
   const { versions, saveVersion, getVersion, clearVersions } = useVersionHistory();
@@ -1352,6 +1357,12 @@ export function StoryBuilder({
           </div>
         </div>
         }
+
+      {/* Getting Started Panel */}
+      <GettingStartedPanel
+        isOpen={showGettingStarted}
+        onDismiss={() => onDismissGettingStarted?.()}
+      />
 
       {/* Raw Input Zone */}
       {showRawInput &&
