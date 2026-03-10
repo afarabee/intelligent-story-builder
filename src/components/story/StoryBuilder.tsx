@@ -183,7 +183,9 @@ export function StoryBuilder({
   onVersionsChange,
   onSetNewStoryHandler,
   onStoryUpdate,
-  onSetPresetHandlers
+  onSetPresetHandlers,
+  showGettingStarted,
+  onDismissGettingStarted
 }: StoryBuilderProps = {}) {
   const { toast } = useToast();
   const { versions, saveVersion, getVersion, clearVersions } = useVersionHistory();
