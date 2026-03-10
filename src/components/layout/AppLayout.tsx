@@ -7,8 +7,7 @@ import {
   FileText, 
   Zap,
   FlaskConical,
-  PanelLeft,
-  HelpCircle
+  PanelLeft
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -22,7 +21,6 @@ interface AppLayoutProps {
   chatCollapsed?: boolean;
   showSidebar?: boolean;
   onToggleSidebar?: () => void;
-  onShowGettingStarted?: () => void;
 }
 
 export default function AppLayout({ 
@@ -32,8 +30,7 @@ export default function AppLayout({
   showChat = false,
   chatCollapsed = true,
   showSidebar = true,
-  onToggleSidebar,
-  onShowGettingStarted
+  onToggleSidebar
 }: AppLayoutProps) {
   const [currentProject] = useState("E-commerce Platform");
   const [connectionStatus] = useState({
@@ -87,20 +84,6 @@ export default function AppLayout({
 
           {/* Action Buttons */}
           <div className="flex items-center gap-1">
-            {onShowGettingStarted && (
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" className="h-8 w-8" onClick={onShowGettingStarted}>
-                      <HelpCircle className="h-4 w-4" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">
-                    <p>Show Getting Started guide</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
             {sidebarContent && onToggleSidebar && (
               <Button variant="ghost" size="icon-sm" title={showSidebar ? "Hide Sidebar" : "Show Sidebar"} onClick={onToggleSidebar}>
                 <PanelLeft className="h-4 w-4" />

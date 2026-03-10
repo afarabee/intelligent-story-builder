@@ -44,7 +44,6 @@ const StoryGenerator = () => {
   const [selectedPromptVersionId, setSelectedPromptVersionId] = useState<string>('');
   const [viewPromptModalOpen, setViewPromptModalOpen] = useState(false);
   const [createPromptModalOpen, setCreatePromptModalOpen] = useState(false);
-  const [showGettingStarted, setShowGettingStarted] = useState(() => !localStorage.getItem('gettingStartedDismissed'));
 
   // Fetch prompt versions on mount
   useEffect(() => {
@@ -124,17 +123,6 @@ const StoryGenerator = () => {
 
   const handleToggleSidebar = () => {
     setShowSidebar(prev => !prev);
-  };
-
-  const handleDismissGettingStarted = () => {
-    setShowGettingStarted(false);
-    localStorage.setItem('gettingStartedDismissed', 'true');
-  };
-
-  const handleShowGettingStarted = () => {
-    setShowGettingStarted(true);
-    localStorage.removeItem('gettingStartedDismissed');
-    document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleApplySuggestion = (type: string, content: any) => {
@@ -225,7 +213,6 @@ const StoryGenerator = () => {
       chatCollapsed={chatCollapsed}
       showSidebar={showSidebar}
       onToggleSidebar={handleToggleSidebar}
-      onShowGettingStarted={handleShowGettingStarted}
     >
       <StoryBuilder 
         storyGenerated={storyGenerated}
@@ -245,8 +232,6 @@ const StoryGenerator = () => {
         onSetNewStoryHandler={(newStoryHandler) => {
           newStoryRef.current = newStoryHandler;
         }}
-        showGettingStarted={showGettingStarted}
-        onDismissGettingStarted={handleDismissGettingStarted}
         onSetPresetHandlers={(currentPreset, presetChange, applyPreset, runPreset) => {
           setSelectedPreset(currentPreset);
           presetChangeRef.current = presetChange;

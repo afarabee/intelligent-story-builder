@@ -47,7 +47,6 @@ import { ComparePanel } from "./ComparePanel";
 import { RunEvaluationCard } from "./RunEvaluationCard";
 import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
-import { GettingStartedPanel } from "./GettingStartedPanel";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
 
@@ -169,8 +168,6 @@ interface StoryBuilderProps {
   onApplyPreset: () => void,
   onRunPreset: (presetId: string) => void)
   => void;
-  showGettingStarted?: boolean;
-  onDismissGettingStarted?: () => void;
 }
 
 export function StoryBuilder({
@@ -184,9 +181,7 @@ export function StoryBuilder({
   onVersionsChange,
   onSetNewStoryHandler,
   onStoryUpdate,
-  onSetPresetHandlers,
-  showGettingStarted,
-  onDismissGettingStarted
+  onSetPresetHandlers
 }: StoryBuilderProps = {}) {
   const { toast } = useToast();
   const { versions, saveVersion, getVersion, clearVersions } = useVersionHistory();
@@ -258,8 +253,8 @@ export function StoryBuilder({
 
   // Auto-save state
   const [lastAutoSaveContent, setLastAutoSaveContent] = useState<string>('');
-  const autoSaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const autoSaveIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const autoSaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const autoSaveIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Pre-undo state for reverting AI suggestions
   const [preUndoState, setPreUndoState] = useState<{
@@ -1357,8 +1352,6 @@ export function StoryBuilder({
           </div>
         </div>
         }
-      {/* Getting Started Panel */}
-      <GettingStartedPanel isOpen={showGettingStarted} onDismiss={onDismissGettingStarted} />
 
       {/* Raw Input Zone */}
       {showRawInput &&
