@@ -10,6 +10,7 @@ import { PromptViewModal } from "@/components/prompts/PromptViewModal";
 import { PromptCreateModal } from "@/components/prompts/PromptCreateModal";
 
 const FIRST_LOAD_KEY = 'story-generator-first-load-done';
+const GETTING_STARTED_KEY = 'gettingStartedDismissed';
 
 const StoryGenerator = () => {
   const isFirstLoad = !localStorage.getItem(FIRST_LOAD_KEY);
@@ -17,6 +18,7 @@ const StoryGenerator = () => {
   const [showChat, setShowChat] = useState(false);
   const [chatCollapsed, setChatCollapsed] = useState(true);
   const [showSidebar, setShowSidebar] = useState(!isFirstLoad);
+  const [showGettingStarted, setShowGettingStarted] = useState(!localStorage.getItem(GETTING_STARTED_KEY));
   const [story, setStory] = useState<any>(null);
   const [versions, setVersions] = useState<StoryVersion[]>([]);
   const [currentStoryContent, setCurrentStoryContent] = useState<{
