@@ -1358,6 +1358,12 @@ export function StoryBuilder({
         </div>
         }
 
+      {/* Getting Started Panel */}
+      <GettingStartedPanel
+        isOpen={showGettingStarted}
+        onDismiss={() => onDismissGettingStarted?.()}
+      />
+
       {/* Raw Input Zone */}
       {showRawInput &&
         <Card>
