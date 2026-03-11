@@ -13,12 +13,13 @@ const FIRST_LOAD_KEY = 'story-generator-first-load-done';
 const GETTING_STARTED_KEY = 'gettingStartedDismissed';
 
 const StoryGenerator = () => {
+  const isEmbedMode = new URLSearchParams(window.location.search).get('embed') === 'true';
   const isFirstLoad = !localStorage.getItem(FIRST_LOAD_KEY);
   const [storyGenerated, setStoryGenerated] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [chatCollapsed, setChatCollapsed] = useState(true);
-  const [showSidebar, setShowSidebar] = useState(!isFirstLoad);
-  const [showGettingStarted, setShowGettingStarted] = useState(!localStorage.getItem(GETTING_STARTED_KEY));
+  const [showSidebar, setShowSidebar] = useState(!isFirstLoad && !isEmbedMode);
+  const [showGettingStarted, setShowGettingStarted] = useState(!isEmbedMode && !localStorage.getItem(GETTING_STARTED_KEY));
   const [story, setStory] = useState<any>(null);
   const [versions, setVersions] = useState<StoryVersion[]>([]);
   const [currentStoryContent, setCurrentStoryContent] = useState<{
@@ -228,6 +229,7 @@ const StoryGenerator = () => {
       showSidebar={showSidebar}
       onToggleSidebar={handleToggleSidebar}
       onShowGettingStarted={handleShowGettingStarted}
+      embedMode={isEmbedMode}
     >
       <StoryBuilder 
         storyGenerated={storyGenerated}
@@ -256,6 +258,7 @@ const StoryGenerator = () => {
         }}
         showGettingStarted={showGettingStarted}
         onDismissGettingStarted={handleDismissGettingStarted}
+        embedMode={isEmbedMode}
       />
 
       {/* Prompt Version Modals */}

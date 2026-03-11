@@ -50,6 +50,7 @@ import { RunInputModal } from "./RunInputModal";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
 import { GettingStartedPanel } from "./GettingStartedPanel";
+import { StepProgress } from "./StepProgress";
 
 // Auto-resizing textarea that adjusts height on mount and when value changes
 const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<typeof Textarea>>(
@@ -171,6 +172,7 @@ interface StoryBuilderProps {
   => void;
   showGettingStarted?: boolean;
   onDismissGettingStarted?: () => void;
+  embedMode?: boolean;
 }
 
 export function StoryBuilder({
@@ -186,7 +188,8 @@ export function StoryBuilder({
   onStoryUpdate,
   onSetPresetHandlers,
   showGettingStarted = false,
-  onDismissGettingStarted
+  onDismissGettingStarted,
+  embedMode = false
 }: StoryBuilderProps = {}) {
   const { toast } = useToast();
   const { versions, saveVersion, getVersion, clearVersions } = useVersionHistory();
@@ -775,6 +778,11 @@ export function StoryBuilder({
 
     setTypewriterActive(false);
 
+    // Scroll the Generate button into view so the user sees it pulse
+    if (generateButtonRef.current) {
+      generateButtonRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     // --- Pause for 2 seconds ---
     await new Promise((r) => setTimeout(r, 2000));
 
@@ -1357,6 +1365,16 @@ export function StoryBuilder({
           </div>
         </div>
         }
+
+      {/* Step Progress Indicator */}
+      <StepProgress
+        currentStep={
+          isGenerating ? 'generating' :
+          storyGenerated ? 'review' :
+          'input'
+        }
+        embedMode={embedMode}
+      />
 
       {/* Getting Started Panel */}
       <GettingStartedPanel

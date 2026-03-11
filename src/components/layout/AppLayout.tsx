@@ -23,17 +23,19 @@ interface AppLayoutProps {
   showSidebar?: boolean;
   onToggleSidebar?: () => void;
   onShowGettingStarted?: () => void;
+  embedMode?: boolean;
 }
 
-export default function AppLayout({ 
-  children, 
-  sidebarContent, 
-  chatContent, 
+export default function AppLayout({
+  children,
+  sidebarContent,
+  chatContent,
   showChat = false,
   chatCollapsed = true,
   showSidebar = true,
   onToggleSidebar,
-  onShowGettingStarted
+  onShowGettingStarted,
+  embedMode = false
 }: AppLayoutProps) {
   const [currentProject] = useState("E-commerce Platform");
   const [connectionStatus] = useState({
@@ -44,8 +46,8 @@ export default function AppLayout({
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="h-16 border-b border-border bg-header text-header-foreground flex items-center justify-between px-6">
+      {/* Header — hidden in embed mode */}
+      {!embedMode && <header className="h-16 border-b border-border bg-header text-header-foreground flex items-center justify-between px-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <Zap className="h-6 w-6 text-primary" />
@@ -116,12 +118,12 @@ export default function AppLayout({
             </Button>
           </div>
         </div>
-      </header>
+      </header>}
 
       {/* Main Content Area */}
       <div className="flex-1 flex">
-        {/* Sidebar */}
-        {sidebarContent && showSidebar && (
+        {/* Sidebar — hidden in embed mode */}
+        {!embedMode && sidebarContent && showSidebar && (
           <aside className="w-72 border-r border-border bg-card">
             {sidebarContent}
           </aside>
@@ -139,7 +141,8 @@ export default function AppLayout({
         {/* Chat Panel */}
         {showChat && (
           <div className={cn(
-            "border-l border-border bg-card fixed right-0 top-16 bottom-0 overflow-auto animate-slide-in-right z-10 transition-all duration-300",
+            "border-l border-border bg-card fixed right-0 bottom-0 overflow-auto animate-slide-in-right z-10 transition-all duration-300",
+            embedMode ? "top-0" : "top-16",
             chatCollapsed ? "w-12" : "w-96"
           )}>
             {chatContent}
