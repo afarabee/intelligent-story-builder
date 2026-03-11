@@ -1367,6 +1367,9 @@ export function StoryBuilder({
           <CardContent className="space-y-4">
             <div>
               <Label htmlFor="raw-input">Specifications & Requirements</Label>
+              <p className="text-xs text-muted-foreground mt-1">
+                Paste product requirements, feature descriptions, or acceptance criteria. The more detail you provide, the better the generated story.
+              </p>
               <Textarea
                 id="raw-input"
                 value={rawInput}
@@ -1604,7 +1607,9 @@ export function StoryBuilder({
                     className={cn(
                       highlightedContent?.field === 'story-description' && "text-highlight-applied"
                     )} />
-                  
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Follow the format: As a [role], I want [action] so that [benefit].
+                  </p>
               </div>
 
               <div className="flex items-center justify-between">
@@ -1623,6 +1628,9 @@ export function StoryBuilder({
                         )}
                     </SelectContent>
                   </Select>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Fibonacci scale: 1 = trivial, 3 = small, 5 = medium, 8 = large, 13 = very large
+                  </p>
                 </div>
                 
                 <Button
@@ -1775,7 +1783,9 @@ export function StoryBuilder({
                     className={cn(
                       highlightedContent?.field === 'story-description' && "text-highlight-applied"
                     )} />
-                  
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Follow the format: As a [role], I want [action] so that [benefit].
+                  </p>
               </div>
 
               <div className="flex items-center justify-between">
@@ -1794,6 +1804,9 @@ export function StoryBuilder({
                         )}
                     </SelectContent>
                   </Select>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Fibonacci scale: 1 = trivial, 3 = small, 5 = medium, 8 = large, 13 = very large
+                  </p>
                 </div>
                 
                 <Button

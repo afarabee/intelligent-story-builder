@@ -124,7 +124,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             <CollapsibleContent className="mt-2 p-4 border border-t-0 rounded-b-lg space-y-4">
               <div>
                 <Label htmlFor="project-name">Project Name</Label>
-                <Input 
+                <p className="text-xs text-muted-foreground mt-1">Used as context for AI story generation.</p>
+                <Input
                   id="project-name"
                   value={projectSettings.name}
                   onChange={(e) => setProjectSettings(prev => ({ ...prev, name: e.target.value }))}
@@ -133,7 +134,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               
               <div>
                 <Label htmlFor="project-description">Description</Label>
-                <Textarea 
+                <p className="text-xs text-muted-foreground mt-1">Helps the AI understand your domain and generate relevant stories.</p>
+                <Textarea
                   id="project-description"
                   value={projectSettings.description}
                   onChange={(e) => setProjectSettings(prev => ({ ...prev, description: e.target.value }))}
@@ -156,6 +158,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             <CollapsibleContent className="mt-2 p-4 border border-t-0 rounded-b-lg space-y-4">
               <div>
                 <Label htmlFor="ai-tone">Tone</Label>
+                <p className="text-xs text-muted-foreground mt-1">Controls the writing style of generated stories.</p>
                 <Select value={aiSettings.tone} onValueChange={(value: any) => setAiSettings(prev => ({ ...prev, tone: value }))}>
                   <SelectTrigger>
                     <SelectValue />
@@ -170,7 +173,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
               <div>
                 <Label htmlFor="ai-style">Style Guidelines</Label>
-                <Textarea 
+                <p className="text-xs text-muted-foreground mt-1">Rules for how acceptance criteria and stories should be written.</p>
+                <Textarea
                   id="ai-style"
                   value={aiSettings.style}
                   onChange={(e) => setAiSettings(prev => ({ ...prev, style: e.target.value }))}
@@ -180,7 +184,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
               <div>
                 <Label htmlFor="interaction-rules">Interaction Rules</Label>
-                <Textarea 
+                <p className="text-xs text-muted-foreground mt-1">Guardrails for AI behavior, e.g. "Always include security considerations."</p>
+                <Textarea
                   id="interaction-rules"
                   placeholder="Define how AI should interact with users..."
                   rows={3}
@@ -210,6 +215,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 <div className="space-y-2">
                   <div>
                     <Label htmlFor="github-repo">GitHub Repo URL</Label>
+                    <p className="text-xs text-muted-foreground mt-1">Repository URL for dev notes code scanning.</p>
                     <div className="flex gap-2">
                       <Input 
                         id="github-repo"
@@ -232,8 +238,9 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 </div>
                 <div className="space-y-2">
                   <div>
-                    <Label htmlFor="ado-org">ADO Organization & Token</Label>
-                    <Input 
+                    <Label htmlFor="ado-org">ADO Organization</Label>
+                    <p className="text-xs text-muted-foreground mt-1">Your Azure DevOps organization URL.</p>
+                    <Input
                       id="ado-org"
                       placeholder="organization.visualstudio.com"
                       value={integrationSettings.adoWorkspace}
@@ -241,7 +248,10 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     />
                   </div>
                   <div>
-                    <Input 
+                    <Label htmlFor="ado-token">Personal Access Token</Label>
+                    <p className="text-xs text-muted-foreground mt-1">Generate from Azure DevOps → User Settings → Personal Access Tokens.</p>
+                    <Input
+                      id="ado-token"
                       type="password"
                       placeholder="Personal Access Token"
                       value={integrationSettings.adoToken}
