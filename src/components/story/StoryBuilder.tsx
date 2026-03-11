@@ -1502,9 +1502,31 @@ export function StoryBuilder({
               {isGenerating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {isGenerating ? "Generating…" : "Step 2: Generate User Story"}
             </Button>
+            <p className="text-xs text-muted-foreground text-center mt-2">
+              Generates a structured user story with title, description, acceptance criteria, quality scoring, and Definition of Ready check.
+            </p>
           </CardContent>
         </Card>
         }
+
+      {/* Empty state placeholder — shown before first generation */}
+      {!storyGenerated && !isGenerating && (
+        <Card className="border-2 border-dashed border-muted bg-muted/5">
+          <CardContent className="py-8 text-center space-y-3">
+            <div className="flex justify-center gap-2 text-muted-foreground/40">
+              <FileText className="h-8 w-8" />
+              <CheckCircle className="h-8 w-8" />
+              <Database className="h-8 w-8" />
+            </div>
+            <p className="text-sm font-medium text-muted-foreground">
+              Your generated user story will appear here
+            </p>
+            <p className="text-xs text-muted-foreground/60">
+              Story details · Acceptance criteria · Quality evaluation · DoR check
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Loading overlay while generating */}
       {storyGenerated && isGenerating &&
