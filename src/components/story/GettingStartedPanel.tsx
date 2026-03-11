@@ -26,7 +26,7 @@ export function WorkflowGuide({ defaultOpen = true }: WorkflowGuideProps) {
 
       <div
         className={`transition-all duration-300 overflow-hidden ${
-          isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="px-5 pb-5">
@@ -34,12 +34,18 @@ export function WorkflowGuide({ defaultOpen = true }: WorkflowGuideProps) {
             Follow these steps to create, refine, and push high-quality user stories.
           </p>
 
-          <ol className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+          <ol className="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
             <li>
-              <span className="font-medium text-foreground">Paste your requirements</span> — Enter raw specs, requirements, or context, then generate your user story.
+              <span className="font-medium text-foreground">Paste your requirements</span> — Enter raw specs or context, select your model(s), and click <span className="font-medium text-foreground">Generate</span>.
             </li>
             <li>
-              <span className="font-medium text-foreground">Review &amp; refine</span> — Use the built-in evaluations and Chat panel to iterate on acceptance criteria and story quality.
+              <span className="font-medium text-foreground">Review &amp; refine</span>
+              <ul className="ml-6 mt-1.5 space-y-1 list-disc list-inside">
+                <li>Check the <span className="font-medium text-foreground">DoR status card</span> for pass/fail</li>
+                <li>Review eval scores and flagged items</li>
+                <li>Open the <span className="font-semibold text-blue-600 dark:text-blue-400">Chat panel</span> to ask questions, iterate on acceptance criteria, and improve story quality</li>
+                <li>Try <span className="font-medium text-foreground">"Fix DoR"</span> on failing stories to auto-repair</li>
+              </ul>
             </li>
             <li>
               <span className="font-medium text-foreground">Push to ADO</span> — Once satisfied, generate dev notes and push the finalized story to Azure DevOps.
