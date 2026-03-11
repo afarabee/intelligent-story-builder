@@ -55,7 +55,7 @@ export function WorkflowGuide({ defaultOpen = true }: WorkflowGuideProps) {
           <Separator className="my-4 bg-blue-200 dark:bg-blue-800" />
 
           <p className="text-muted-foreground text-sm font-semibold">
-            Tip: Use the sidebar presets to quickly load example inputs and see the full workflow in action.
+            💡 Tip: Use the sidebar presets to quickly load example inputs and see the full workflow in action.
           </p>
         </div>
       </div>
