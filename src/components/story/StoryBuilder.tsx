@@ -565,9 +565,7 @@ export function StoryBuilder({
         codeSnippets: []
       });
       setRawInput("");
-      setCustomPrompt("");
       setSavedInput("");
-      setSavedCustomPrompt("");
       setSavedOriginalStory(null);
       setSavedOriginalTestData(null);
       setUploadedFiles([]);
