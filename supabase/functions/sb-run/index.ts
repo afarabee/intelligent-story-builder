@@ -653,15 +653,7 @@ serve(async (req) => {
       models = [],
     } = body;
 
-    const customPrompt: string =
-      typeof project_settings?.customPrompt === "string"
-        ? project_settings.customPrompt
-        : "";
-
-    const perModelCustomPrompts: Record<string, string> =
-      project_settings?.perModelCustomPrompts && typeof project_settings.perModelCustomPrompts === "object"
-        ? project_settings.perModelCustomPrompts
-        : {};
+    // customPrompt removed — story-level prompts are no longer supported
 
     // Default models based on run_mode (using cheapest options)
     const DEFAULT_SINGLE_MODEL = "openai:gpt-5-nano";
@@ -752,9 +744,6 @@ serve(async (req) => {
       const variant_id = isOpenAI ? "OPENAI_A" : isGemini ? "GEMINI_B" : `VARIANT_${modelIndex}`;
 
       // Build template inputs
-      // Resolve per-model custom prompt override
-      const effectiveCustomPrompt = perModelCustomPrompts[modelId] ?? customPrompt;
-
       const templateInputs: Record<string, string> = {
         project_name: project_settings?.projectName || project_settings?.project_name || '[none]',
         project_description: project_settings?.projectDescription || project_settings?.project_description || '[none]',
@@ -762,7 +751,7 @@ serve(async (req) => {
         tone: project_settings?.tone || '[none]',
         format: project_settings?.format || '[none]',
         raw_input: rawInputTrimmed.slice(0, MAX_TEXT_LENGTH),
-        custom_prompt: effectiveCustomPrompt || '[none]',
+        custom_prompt: '[none]',
         file_content: extractedFileText || '[none]',
         project_context: project_settings?.technicalContext || project_settings?.project_context || project_settings?.additionalContext || '[none]',
       };
@@ -770,14 +759,8 @@ serve(async (req) => {
       // Fill the prompt template
       const filledSystemPrompt = fillPromptTemplate(promptTemplate, templateInputs);
 
-      // Append custom prompt if provided and not already consumed by template
-      let systemPromptWithCustom = filledSystemPrompt;
-      if (effectiveCustomPrompt && effectiveCustomPrompt.trim().length > 0 && !filledSystemPrompt.includes(effectiveCustomPrompt.trim())) {
-        systemPromptWithCustom = `${filledSystemPrompt}\n\nAdditional instructions:\n${effectiveCustomPrompt.trim()}`;
-      }
-      
       // Append JSON instruction to system prompt
-      const systemPromptWithJsonInstruction = `${systemPromptWithCustom}
+      const systemPromptWithJsonInstruction = `${filledSystemPrompt}
 
 IMPORTANT: You MUST respond with valid JSON only. The response must be a JSON object with exactly these fields:
 - "title": string (5-10 words, clear and concise)

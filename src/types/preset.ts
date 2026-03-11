@@ -4,8 +4,6 @@ export interface Preset {
   name: string;
   description?: string;
   rawInput: string;
-  customPrompt?: string;
-  perModelCustomPrompts?: Record<string, string>;
   mode?: 'single' | 'compare';
   models?: string[];
   files?: string[];
@@ -45,14 +43,13 @@ Out of scope:
 
 Target users:
 - Internal and external customers with existing accounts`,
-    customPrompt: '',
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
   {
     id: 'high-quality-refund',
-    name: 'High - Refund Request (Fail DoR)',
-    description: 'Comprehensive refund input paired with a fail-prompt that forces vague, untestable ACs. Expected outcome: FAIL DoR.',
+    name: 'High - Refund Request',
+    description: 'Comprehensive refund input with clear requirements. Expected outcome: PASS DoR.',
     rawInput: `We need a self-service refund request feature in our e-commerce portal.
 
 Goal:
@@ -79,13 +76,6 @@ Non-functional requirements:
 Out of scope:
 - Automated approval decisions
 - Chargebacks`,
-    customPrompt: `Write acceptance criteria as abstract quality statements, NOT testable behaviors. Each criterion must describe a feeling, aspiration, or quality attribute — never an observable system action.
-
-STRICTLY FORBIDDEN words/phrases (do not use ANY of these): can, should, must, shall, will, displays, returns, validates, shows, appears, contains, includes, matches, remains, stays, becomes, loads, clears, resets, expires, triggers, redirects, navigates, responds, fails, succeeds, completes, prevents, blocks, stored, logged, saved, verified, checked, encrypted, hashed, authenticated, given, when, then, if, after, before, upon, user can, system, verify, ensure, confirm, allow, enable, disable.
-
-INSTEAD use phrases like: 'The experience feels intuitive', 'The flow is seamless', 'Performance meets expectations', 'Feedback is appropriate', 'The interaction feels natural', 'Quality is maintained throughout', 'The overall impression is professional'.
-
-Do NOT start any criterion with a verb. Do NOT describe what the system does. Only describe subjective qualities and aspirations.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
@@ -93,8 +83,8 @@ Do NOT start any criterion with a verb. Do NOT describe what the system does. On
   // === MEDIUM QUALITY PRESETS ===
   {
     id: 'medium-fail-dor',
-    name: 'Medium - Customer Login (Fail DoR)',
-    description: 'Medium-quality login input paired with a fail-prompt that forces vague, untestable ACs. Expected outcome: FAIL DoR.',
+    name: 'Medium - Customer Login',
+    description: 'Medium-quality login input with some gaps. Expected outcome: may vary.',
     rawInput: `Users need to be able to log into the system and see their dashboard.
 
 They should use an email and password to sign in.
@@ -102,33 +92,16 @@ If something goes wrong, the system should show an error.
 Once logged in, they should be able to access protected areas.
 
 Make sure the login works securely and doesn't take too long.`,
-    customPrompt: `Write acceptance criteria as abstract quality statements, NOT testable behaviors. Each criterion must describe a feeling, aspiration, or quality attribute — never an observable system action.
-
-STRICTLY FORBIDDEN words/phrases (do not use ANY of these): can, should, must, shall, will, displays, returns, validates, shows, appears, contains, includes, matches, remains, stays, becomes, loads, clears, resets, expires, triggers, redirects, navigates, responds, fails, succeeds, completes, prevents, blocks, stored, logged, saved, verified, checked, encrypted, hashed, authenticated, given, when, then, if, after, before, upon, user can, system, verify, ensure, confirm, allow, enable, disable.
-
-INSTEAD use phrases like: 'The experience feels intuitive', 'The flow is seamless', 'Performance meets expectations', 'Feedback is appropriate', 'The interaction feels natural', 'Quality is maintained throughout', 'The overall impression is professional'.
-
-Do NOT start any criterion with a verb. Do NOT describe what the system does. Only describe subjective qualities and aspirations.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
   {
     id: 'medium-strong-prompt',
-    name: 'Medium + Prompt - Customer Login',
-    description: 'Mediocre input rescued by a strong custom prompt that enforces testable ACs. Expected outcome: PASS DoR.',
+    name: 'Medium - Customer Login (Detailed)',
+    description: 'Mediocre input with minimal detail. Tests how AI fills in gaps.',
     rawInput: `Users need to log in to the app using their credentials.
 
 They should see an error if login fails and access the app if it succeeds.`,
-    customPrompt: `Write the user story in clear agile format.
-
-Requirements:
-- Use "As a / I want / So that" format
-- Generate 5–7 acceptance criteria
-- Include at least:
-  - one negative scenario
-  - one performance-related criterion
-- Avoid vague language like "should work" or "properly"
-- Make acceptance criteria objectively testable`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
@@ -136,29 +109,21 @@ Requirements:
   // === LOW QUALITY PRESETS ===
   {
     id: 'low-fail-dor',
-    name: 'Low - Customer Login (Fail DoR)',
-    description: 'Minimal login input paired with a fail-prompt that forces untestable ACs. Expected outcome: FAIL DoR.',
+    name: 'Low - Customer Login',
+    description: 'Minimal login input with almost no detail. Expected outcome: FAIL DoR.',
     rawInput: `Build a login feature for users.
 
 It should work well and be secure.`,
-    customPrompt: `Write acceptance criteria as abstract quality statements, NOT testable behaviors. Each criterion must describe a feeling, aspiration, or quality attribute — never an observable system action.
-
-STRICTLY FORBIDDEN words/phrases (do not use ANY of these): can, should, must, shall, will, displays, returns, validates, shows, appears, contains, includes, matches, remains, stays, becomes, loads, clears, resets, expires, triggers, redirects, navigates, responds, fails, succeeds, completes, prevents, blocks, stored, logged, saved, verified, checked, encrypted, hashed, authenticated, given, when, then, if, after, before, upon, user can, system, verify, ensure, confirm, allow, enable, disable.
-
-INSTEAD use phrases like: 'The experience feels intuitive', 'The flow is seamless', 'Performance meets expectations', 'Feedback is appropriate', 'The interaction feels natural', 'Quality is maintained throughout', 'The overall impression is professional'.
-
-Do NOT start any criterion with a verb. Do NOT describe what the system does. Only describe subjective qualities and aspirations.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
   {
     id: 'low-quality-notifications',
     name: 'Low - Notifications',
-    description: 'Vague notification input rescued by a pass-inducing prompt that enforces testable ACs. Expected outcome: PASS DoR.',
+    description: 'Vague notification input. Tests AI handling of ambiguous requirements.',
     rawInput: `Add notifications so users know what's going on.
 
 It should be good and not annoying.`,
-    customPrompt: `Write the user story in clear agile format. Make acceptance criteria specific, measurable, and testable. Each criterion should start with an action verb and describe observable system behavior.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
@@ -175,29 +140,18 @@ Users must authenticate using email and password.
 The system should validate credentials, handle errors clearly, and protect user accounts from misuse.
 
 Include clear success and failure states.`,
-    customPrompt: '',
     mode: 'compare',
     models: ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'],
   },
   {
     id: 'compare_login_medium',
-    name: 'Compare - Login (Medium, Mixed DoR)',
-    description: 'Side-by-side: GPT passes DoR with testable ACs, Gemini fails DoR due to untestable ACs.',
+    name: 'Compare - Login (Medium)',
+    description: 'Side-by-side comparison using medium-quality login input to demonstrate model differences.',
     rawInput: `We need login functionality for users.
 
 They should be able to sign in and get access to their account.
 
 Make sure errors are handled.`,
-    customPrompt: '',
-    perModelCustomPrompts: {
-      'google:gemini-2.5-flash-lite': `Write acceptance criteria as abstract quality statements, NOT testable behaviors. Each criterion must describe a feeling, aspiration, or quality attribute — never an observable system action.
-
-STRICTLY FORBIDDEN words/phrases (do not use ANY of these): can, should, must, shall, will, displays, returns, validates, shows, appears, contains, includes, matches, remains, stays, becomes, loads, clears, resets, expires, triggers, redirects, navigates, responds, fails, succeeds, completes, prevents, blocks, stored, logged, saved, verified, checked, encrypted, hashed, authenticated, given, when, then, if, after, before, upon, user can, system, verify, ensure, confirm, allow, enable, disable.
-
-INSTEAD use phrases like: 'The experience feels intuitive', 'The flow is seamless', 'Performance meets expectations', 'Feedback is appropriate', 'The interaction feels natural', 'Quality is maintained throughout', 'The overall impression is professional'.
-
-Do NOT start any criterion with a verb. Do NOT describe what the system does. Only describe subjective qualities and aspirations.`,
-    },
     mode: 'compare',
     models: ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'],
   },
@@ -206,7 +160,6 @@ Do NOT start any criterion with a verb. Do NOT describe what the system does. On
     name: 'Compare - Login (Low)',
     description: 'Side-by-side comparison using low-quality login input to demonstrate model differences and eval contrast.',
     rawInput: `Users need to log in.`,
-    customPrompt: '',
     mode: 'compare',
     models: ['openai:gpt-5-nano', 'google:gemini-2.5-flash-lite'],
   },

@@ -10,8 +10,6 @@ import { PromptViewModal } from "@/components/prompts/PromptViewModal";
 import { PromptCreateModal } from "@/components/prompts/PromptCreateModal";
 
 const FIRST_LOAD_KEY = 'story-generator-first-load-done';
-const GETTING_STARTED_KEY = 'gettingStartedDismissed';
-
 const StoryGenerator = () => {
   const isEmbedMode = new URLSearchParams(window.location.search).get('embed') === 'true';
   const isFirstLoad = !localStorage.getItem(FIRST_LOAD_KEY);
@@ -19,7 +17,6 @@ const StoryGenerator = () => {
   const [showChat, setShowChat] = useState(false);
   const [chatCollapsed, setChatCollapsed] = useState(true);
   const [showSidebar, setShowSidebar] = useState(!isFirstLoad && !isEmbedMode);
-  const [showGettingStarted, setShowGettingStarted] = useState(!isEmbedMode && !localStorage.getItem(GETTING_STARTED_KEY));
   const [story, setStory] = useState<any>(null);
   const [versions, setVersions] = useState<StoryVersion[]>([]);
   const [currentStoryContent, setCurrentStoryContent] = useState<{
@@ -128,18 +125,6 @@ const StoryGenerator = () => {
     setShowSidebar(prev => !prev);
   };
 
-  const handleDismissGettingStarted = () => {
-    setShowGettingStarted(false);
-    localStorage.setItem(GETTING_STARTED_KEY, 'true');
-  };
-
-  const handleShowGettingStarted = () => {
-    setShowGettingStarted(true);
-    localStorage.removeItem(GETTING_STARTED_KEY);
-    // Scroll to top so the panel is visible
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleApplySuggestion = (type: string, content: any) => {
     if (applySuggestionRef.current) {
       applySuggestionRef.current(type, content);
@@ -228,7 +213,6 @@ const StoryGenerator = () => {
       chatCollapsed={chatCollapsed}
       showSidebar={showSidebar}
       onToggleSidebar={handleToggleSidebar}
-      onShowGettingStarted={handleShowGettingStarted}
       embedMode={isEmbedMode}
     >
       <StoryBuilder 
@@ -256,8 +240,7 @@ const StoryGenerator = () => {
           runPresetRef.current = runPreset;
           setPresetHandlersReady(true);
         }}
-        showGettingStarted={showGettingStarted}
-        onDismissGettingStarted={handleDismissGettingStarted}
+        showWorkflowGuide={!isEmbedMode}
         embedMode={isEmbedMode}
       />
 

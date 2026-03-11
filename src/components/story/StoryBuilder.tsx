@@ -49,7 +49,7 @@ import { GovernanceEvalCard } from "./GovernanceEvalCard";
 import { RunInputModal } from "./RunInputModal";
 
 import { GeneratingOverlay } from "./GeneratingOverlay";
-import { GettingStartedPanel } from "./GettingStartedPanel";
+import { WorkflowGuide } from "./GettingStartedPanel";
 import { StepProgress } from "./StepProgress";
 
 // Auto-resizing textarea that adjusts height on mount and when value changes
@@ -170,8 +170,7 @@ interface StoryBuilderProps {
   onApplyPreset: () => void,
   onRunPreset: (presetId: string) => void)
   => void;
-  showGettingStarted?: boolean;
-  onDismissGettingStarted?: () => void;
+  showWorkflowGuide?: boolean;
   embedMode?: boolean;
 }
 
@@ -187,8 +186,7 @@ export function StoryBuilder({
   onSetNewStoryHandler,
   onStoryUpdate,
   onSetPresetHandlers,
-  showGettingStarted = false,
-  onDismissGettingStarted,
+  showWorkflowGuide = true,
   embedMode = false
 }: StoryBuilderProps = {}) {
   const { toast } = useToast();
@@ -198,9 +196,7 @@ export function StoryBuilder({
   const [originalTitle, setOriginalTitle] = useState("");
   const [originalDescription, setOriginalDescription] = useState("");
   const [rawInput, setRawInput] = useState("");
-  const [customPrompt, setCustomPrompt] = useState("");
   const [savedInput, setSavedInput] = useState(""); // For restart functionality
-  const [savedCustomPrompt, setSavedCustomPrompt] = useState(""); // For restart functionality
   const [savedOriginalStory, setSavedOriginalStory] = useState<{
     title: string;
     description: string;
@@ -406,7 +402,6 @@ export function StoryBuilder({
       setIsGenerating(true);
       setShowRawInput(false);
       setSavedInput(rawInput);
-      setSavedCustomPrompt(customPrompt);
 
       // CRITICAL: Reset all previous run state before new generation
       setRuns([]);
@@ -442,7 +437,7 @@ export function StoryBuilder({
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: rawInput,
-          project_settings: { customPrompt, perModelCustomPrompts: undefined },
+          project_settings: {},
           run_mode: runMode,
           models
         }
@@ -651,7 +646,6 @@ export function StoryBuilder({
 
     // Populate inputs
     setRawInput(preset.rawInput);
-    setCustomPrompt(preset.customPrompt || '');
 
     // Set mode/models if provided
     if (preset.mode) {
@@ -771,11 +765,6 @@ export function StoryBuilder({
     // Type rawInput
     await typewriterType(preset.rawInput, setRawInput, 8, 'raw-input');
 
-    // Type customPrompt if present
-    if (preset.customPrompt) {
-      await typewriterType(preset.customPrompt, setCustomPrompt, 6, 'custom-prompt');
-    }
-
     setTypewriterActive(false);
 
     // Scroll the Generate button into view so the user sees it pulse
@@ -783,18 +772,13 @@ export function StoryBuilder({
       generateButtonRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // --- Pause for 2 seconds ---
-    await new Promise((r) => setTimeout(r, 2000));
-
-    // --- Pulse the Generate button ---
+    // --- Pulse the Generate button (immediately after typing) ---
     setGenerateButtonPulse(true);
     await new Promise((r) => setTimeout(r, 1000));
     setGenerateButtonPulse(false);
 
     // --- Auto-generate ---
-    // Set saved state from preset
     setSavedInput(preset.rawInput);
-    setSavedCustomPrompt(preset.customPrompt || '');
 
     try {
       setIsGenerating(true);
@@ -810,10 +794,7 @@ export function StoryBuilder({
       const { data, error } = await supabase.functions.invoke('sb-run', {
         body: {
           raw_input: preset.rawInput,
-          project_settings: {
-            customPrompt: preset.customPrompt ?? '',
-            perModelCustomPrompts: preset.perModelCustomPrompts
-          },
+          project_settings: {},
           run_mode: mode,
           models
         }
@@ -1376,15 +1357,12 @@ export function StoryBuilder({
         embedMode={embedMode}
       />
 
-      {/* Getting Started Panel */}
-      <GettingStartedPanel
-        isOpen={showGettingStarted}
-        onDismiss={() => onDismissGettingStarted?.()}
-      />
+      {/* Workflow Guide */}
+      {showWorkflowGuide && <WorkflowGuide />}
 
       {/* Raw Input Zone */}
       {showRawInput &&
-        <Card>
+        <Card className="border-l-4 border-l-blue-500 bg-blue-50/30 dark:bg-blue-950/10">
           <CardHeader>
             <CardTitle className="text-lg">Step 1: Raw Input & File Upload</CardTitle>
           </CardHeader>
@@ -1397,19 +1375,6 @@ export function StoryBuilder({
                 onChange={(e) => setRawInput(e.target.value)}
                 placeholder="Paste specs or click to upload reference files"
                 rows={4}
-                className="mt-2"
-                readOnly={typewriterActive} />
-              
-            </div>
-
-            <div>
-              <Label htmlFor="custom-prompt">Custom Prompt</Label>
-              <Textarea
-                id="custom-prompt"
-                value={customPrompt}
-                onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder="Enter any specific instructions or tone for this story…"
-                rows={2}
                 className="mt-2"
                 readOnly={typewriterActive} />
               
@@ -1583,7 +1548,7 @@ export function StoryBuilder({
 
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card>
+            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 User Story Details
@@ -1657,7 +1622,7 @@ export function StoryBuilder({
           {/* AC + Governance Eval side-by-side */}
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
             {/* Acceptance Criteria */}
-            <Card>
+            <Card className="border-l-4 border-l-amber-500 bg-amber-50/30 dark:bg-amber-950/10">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1761,7 +1726,7 @@ export function StoryBuilder({
         <div className="grid gap-6 grid-cols-1">
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card>
+            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
             <CardHeader>
               <CardTitle className="text-lg">Step 3: Complete User Story Details</CardTitle>
             </CardHeader>
@@ -1828,7 +1793,7 @@ export function StoryBuilder({
           {/* AC + Governance Eval side-by-side */}
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
             {/* Acceptance Criteria */}
-            <Card>
+            <Card className="border-l-4 border-l-amber-500 bg-amber-50/30 dark:bg-amber-950/10">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1936,7 +1901,7 @@ export function StoryBuilder({
 
           {/* Developer Notes - Always Visible */}
           <Collapsible open={devNotesOpen} onOpenChange={setDevNotesOpen}>
-            <Card>
+            <Card className="border-l-4 border-l-slate-400 bg-slate-50/30 dark:bg-slate-950/10">
               <CardHeader className="cursor-pointer">
                 <CollapsibleTrigger asChild>
                   <div className="flex items-center justify-between w-full">
@@ -2004,7 +1969,7 @@ export function StoryBuilder({
           </Collapsible>
 
           {/* Push to ADO - Always Visible */}
-          <Card>
+          <Card className="border-l-4 border-l-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/10">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <FileText className="h-5 w-5" />

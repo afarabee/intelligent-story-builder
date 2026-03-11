@@ -290,7 +290,7 @@ const storyTemplates: MockStoryTemplate[] = [
   }
 ];
 
-export function generateMockStory(rawInput: string, customPrompt?: string) {
+export function generateMockStory(rawInput: string) {
   // Valid Fibonacci values for story points
   const fibonacciPoints = [1, 2, 3, 5, 8, 13];
   
