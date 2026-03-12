@@ -80,7 +80,7 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
 
           <Separator className="my-4 bg-blue-200 dark:bg-blue-800" />
 
-          <p className="text-muted-foreground text-sm font-semibold">
+          <p className="text-muted-foreground text-sm font-semibold p-2 rounded-md bg-blue-100/50 dark:bg-blue-900/20">
             💡 Tip: Use the sidebar presets to quickly try example inputs.
           </p>
         </div>
