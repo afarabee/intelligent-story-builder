@@ -1496,8 +1496,8 @@ export function StoryBuilder({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="openai:gpt-5-nano">GPT-5 Nano — Fast, concise</SelectItem>
-                        <SelectItem value="google:gemini-2.5-flash-lite">Gemini 2.5 Flash — Detailed, structured</SelectItem>
+                        <SelectItem value="openai:gpt-5-nano">GPT-5 Nano</SelectItem>
+                        <SelectItem value="google:gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
