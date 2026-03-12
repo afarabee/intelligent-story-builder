@@ -81,7 +81,7 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
 
           <Separator className="my-4 bg-blue-200 dark:bg-blue-800" />
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-sm font-semibold bg-secondary-foreground">
             💡 Tip: Open <span className="font-medium">Project Settings</span> (gear icon) to set your project name, description, and tone — the AI uses these for more relevant story generation. Use the sidebar presets to quickly try example inputs.
           </p>
         </div>
