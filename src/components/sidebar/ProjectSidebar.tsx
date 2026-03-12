@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { 
+import {
   FolderOpen,
   GitBranch,
   FileText,
@@ -20,7 +20,10 @@ import {
   GitCompare,
   Sparkles,
   ScrollText,
-  Zap
+  Zap,
+  ChevronRight,
+  ChevronDown,
+  FlaskConical
 } from "lucide-react";
 import { StoryVersion } from "@/hooks/useVersionHistory";
 import { DiffModal } from "@/components/version/DiffModal";
@@ -86,6 +89,8 @@ export function ProjectSidebar({
   const [selectedVersionForDiff, setSelectedVersionForDiff] = useState<StoryVersion | null>(null);
   const [versionToRestore, setVersionToRestore] = useState<StoryVersion | null>(null);
   const [showRestoreConfirm, setShowRestoreConfirm] = useState(false);
+  const [showDemoPresets, setShowDemoPresets] = useState(true);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [projectInfo] = useState<ProjectInfo>({
     name: "E-commerce Platform",
     description: "Next-generation shopping experience with personalized recommendations",
@@ -222,112 +227,140 @@ export function ProjectSidebar({
         </CardContent>
       </Card>
 
-      {/* Preset Scenarios */}
+      {/* Demo Scenarios */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <Sparkles className="h-4 w-4" />
-            Preset Scenarios
+          <CardTitle className="text-base flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <FlaskConical className="h-4 w-4" />
+              Demo Scenarios
+            </span>
+            <button
+              onClick={() => setShowDemoPresets(!showDemoPresets)}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            >
+              {showDemoPresets ? "Hide" : "Show"}
+              {showDemoPresets
+                ? <ChevronDown className="h-3 w-3" />
+                : <ChevronRight className="h-3 w-3" />
+              }
+            </button>
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
-          <Select value={selectedPreset} onValueChange={onPresetChange}>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <SelectTrigger className="w-full">
-                    <span className="truncate block max-w-[180px] text-left">
-                      {selectedPreset 
-                        ? PRESETS.find(p => p.id === selectedPreset)?.name || 'Select a preset scenario...'
-                        : 'Select a preset scenario...'}
+        {showDemoPresets && (
+          <CardContent className="space-y-3">
+            <Select value={selectedPreset} onValueChange={onPresetChange}>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <SelectTrigger className="w-full">
+                      <span className="truncate block max-w-[180px] text-left">
+                        {selectedPreset
+                          ? PRESETS.find(p => p.id === selectedPreset)?.name || 'Select a preset scenario...'
+                          : 'Select a preset scenario...'}
+                      </span>
+                    </SelectTrigger>
+                  </TooltipTrigger>
+                  {selectedPreset && (
+                    <TooltipContent side="top" className="max-w-xs">
+                      <p>{PRESETS.find(p => p.id === selectedPreset)?.name}</p>
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+              </TooltipProvider>
+              <SelectContent className="max-w-[280px]">
+                {PRESETS.map((preset) => (
+                  <SelectItem key={preset.id} value={preset.id} title={preset.name}>
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className="truncate">{preset.name}</span>
+                      {preset.mode === 'compare' && (
+                        <Badge variant="secondary" className="text-xs py-0 flex-shrink-0">Compare</Badge>
+                      )}
                     </span>
-                  </SelectTrigger>
-                </TooltipTrigger>
-                {selectedPreset && (
-                  <TooltipContent side="top" className="max-w-xs">
-                    <p>{PRESETS.find(p => p.id === selectedPreset)?.name}</p>
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-            <SelectContent className="max-w-[280px]">
-              {PRESETS.map((preset) => (
-                <SelectItem key={preset.id} value={preset.id} title={preset.name}>
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span className="truncate">{preset.name}</span>
-                    {preset.mode === 'compare' && (
-                      <Badge variant="secondary" className="text-xs py-0 flex-shrink-0">Compare</Badge>
-                    )}
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button 
-            variant="default" 
-            size="sm"
-            className="w-full"
-            onClick={() => selectedPreset && onRunPreset?.(selectedPreset)}
-            disabled={!selectedPreset}
-          >
-            <Zap className="h-4 w-4 mr-1" />
-            Run Preset
-          </Button>
-        </CardContent>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              variant="default"
+              size="sm"
+              className="w-full"
+              onClick={() => selectedPreset && onRunPreset?.(selectedPreset)}
+              disabled={!selectedPreset}
+            >
+              <Zap className="h-4 w-4 mr-1" />
+              Run Preset
+            </Button>
+          </CardContent>
+        )}
       </Card>
 
-      {/* Prompt Versions */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <ScrollText className="h-4 w-4" />
-            Prompt Versions
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <Select value={selectedPromptVersionId} onValueChange={onSelectPromptVersion}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select a prompt version" />
-            </SelectTrigger>
-            <SelectContent>
-              {promptVersions.map((pv) => (
-                <SelectItem key={pv.id} value={pv.id}>
-                  <span className="flex items-center gap-2">
-                    {pv.name}
-                    {pv.status === 'active' && (
-                      <Badge variant="default" className="text-xs py-0">Active</Badge>
-                    )}
-                    {pv.status === 'draft' && (
-                      <Badge variant="secondary" className="text-xs py-0">Draft</Badge>
-                    )}
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <div className="flex gap-2">
-            <Button 
-              variant="outline" 
-              size="sm"
-              className="flex-1"
-              onClick={onViewPromptVersion}
-              disabled={!selectedPromptVersionId}
-            >
-              <Eye className="h-4 w-4 mr-1" />
-              View
-            </Button>
-            <Button 
-              variant="outline" 
-              size="sm"
-              className="flex-1"
-              onClick={onCreatePromptVersion}
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              Create New
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Show Advanced Toggle */}
+      <button
+        onClick={() => setShowAdvanced(!showAdvanced)}
+        className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-1"
+      >
+        {showAdvanced
+          ? <ChevronDown className="h-3 w-3" />
+          : <ChevronRight className="h-3 w-3" />
+        }
+        {showAdvanced ? "Hide Advanced" : "Show Advanced"}
+      </button>
+
+      {/* Prompt Versions (Advanced) */}
+      {showAdvanced && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <ScrollText className="h-4 w-4" />
+              Prompt Versions
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Select value={selectedPromptVersionId} onValueChange={onSelectPromptVersion}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select a prompt version" />
+              </SelectTrigger>
+              <SelectContent>
+                {promptVersions.map((pv) => (
+                  <SelectItem key={pv.id} value={pv.id}>
+                    <span className="flex items-center gap-2">
+                      {pv.name}
+                      {pv.status === 'active' && (
+                        <Badge variant="default" className="text-xs py-0">Active</Badge>
+                      )}
+                      {pv.status === 'draft' && (
+                        <Badge variant="secondary" className="text-xs py-0">Draft</Badge>
+                      )}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1"
+                onClick={onViewPromptVersion}
+                disabled={!selectedPromptVersionId}
+              >
+                <Eye className="h-4 w-4 mr-1" />
+                View
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1"
+                onClick={onCreatePromptVersion}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                Create New
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Version History */}
       <Card>

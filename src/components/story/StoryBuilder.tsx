@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   CheckCircle,
   Clock,
@@ -1362,7 +1363,10 @@ export function StoryBuilder({
       {showRawInput &&
         <Card className="border-l-4 border-l-blue-500 bg-blue-50/30 dark:bg-blue-950/10">
           <CardHeader>
-            <CardTitle className="text-lg">Step 1: Raw Input & File Upload</CardTitle>
+            <CardTitle className="text-lg">Step 1: Paste Your Requirements</CardTitle>
+            <p className="text-xs text-muted-foreground mt-1">
+              Paste raw notes, specs, or unstructured ideas — the AI will format and structure them for you.
+            </p>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
@@ -1442,57 +1446,72 @@ export function StoryBuilder({
 
 
             {/* Run Mode Toggle */}
-            <div className="flex items-center gap-4 p-3 border rounded-lg bg-muted/30">
-              <div className="flex items-center gap-2">
-                <Label className="text-sm font-medium">Mode:</Label>
-                <div className="flex rounded-md border bg-background">
-                  <button
-                    type="button"
-                    onClick={() => setRunMode('single')}
-                    className={cn(
-                      "px-3 py-1.5 text-sm font-medium rounded-l-md transition-colors",
-                      runMode === 'single' ?
-                      "bg-primary text-primary-foreground" :
-                      "hover:bg-muted"
-                    )}>
-                    
-                    Single
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRunMode('compare')}
-                    className={cn(
-                      "px-3 py-1.5 text-sm font-medium rounded-r-md transition-colors",
-                      runMode === 'compare' ?
-                      "bg-primary text-primary-foreground" :
-                      "hover:bg-muted"
-                    )}>
-                    
-                    Compare
-                  </button>
+            <div className="p-3 border rounded-lg bg-muted/30 space-y-2">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <Label className="text-sm font-medium">Mode:</Label>
+                  <TooltipProvider>
+                    <div className="flex rounded-md border bg-background">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            type="button"
+                            onClick={() => setRunMode('single')}
+                            className={cn(
+                              "px-3 py-1.5 text-sm font-medium rounded-l-md transition-colors",
+                              runMode === 'single' ?
+                              "bg-primary text-primary-foreground" :
+                              "hover:bg-muted"
+                            )}>
+                            Single
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Generate one story using a single AI model.</TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            type="button"
+                            onClick={() => setRunMode('compare')}
+                            className={cn(
+                              "px-3 py-1.5 text-sm font-medium rounded-r-md transition-colors",
+                              runMode === 'compare' ?
+                              "bg-primary text-primary-foreground" :
+                              "hover:bg-muted"
+                            )}>
+                            Compare
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Generate two stories side-by-side to compare quality.</TooltipContent>
+                      </Tooltip>
+                    </div>
+                  </TooltipProvider>
                 </div>
+
+                {runMode === 'single' &&
+                <div className="flex items-center gap-2">
+                    <Label className="text-sm font-medium">Model:</Label>
+                    <Select value={selectedModel} onValueChange={setSelectedModel}>
+                      <SelectTrigger className="w-[240px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="openai:gpt-5-nano">GPT-5 Nano — Fast, concise</SelectItem>
+                        <SelectItem value="google:gemini-2.5-flash-lite">Gemini 2.5 Flash — Detailed, structured</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                }
+
+                {runMode === 'compare' &&
+                <span className="text-xs text-muted-foreground">
+                    Comparing: GPT-5 Nano vs Gemini 2.5 Flash Lite
+                  </span>
+                }
               </div>
-
-              {runMode === 'single' &&
-              <div className="flex items-center gap-2">
-                  <Label className="text-sm font-medium">Model:</Label>
-                  <Select value={selectedModel} onValueChange={setSelectedModel}>
-                    <SelectTrigger className="w-[180px]">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="openai:gpt-5-nano">OpenAI GPT-5 Nano</SelectItem>
-                      <SelectItem value="google:gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              }
-
-              {runMode === 'compare' &&
-              <span className="text-xs text-muted-foreground">
-                  Comparing: OpenAI GPT-5 Nano vs Gemini 2.5 Flash Lite
-                </span>
-              }
+              <p className="text-xs text-muted-foreground">
+                Single mode uses one AI model. Compare mode runs two models so you can pick the better result.
+              </p>
             </div>
 
             <Button

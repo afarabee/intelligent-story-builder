@@ -43,7 +43,7 @@ export function DoRStatusCard({ dor, onFixWithAI, isFixing }: DoRStatusCardProps
             ) : (
               <XCircle className="h-4 w-4 text-red-600 dark:text-red-400" />
             )}
-            <span>Definition of Ready</span>
+            <span>Definition of Ready (DoR)</span>
           </div>
           <div className="flex items-center gap-2">
             <Badge variant={dor.passed ? "outline" : "destructive"} className="text-xs">
@@ -55,7 +55,10 @@ export function DoRStatusCard({ dor, onFixWithAI, isFixing }: DoRStatusCardProps
           </div>
         </CardTitle>
       </CardHeader>
-      
+      <p className="text-xs text-muted-foreground px-4 pb-2">
+        A checklist that confirms the story has enough detail to begin development.
+      </p>
+
       {!dor.passed && dor.fail_reasons.length > 0 && (
         <CardContent className="pt-0 pb-3">
           <div className="mt-2 p-2 bg-red-50 dark:bg-red-950/30 rounded border border-red-100 dark:border-red-900">

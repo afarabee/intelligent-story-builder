@@ -88,6 +88,9 @@ export function GovernanceEvalCard({
             <span>Step 5: Governance Evaluation</span>
             <EvalScoringHelpModal />
           </div>
+          <p className="text-xs text-muted-foreground font-normal">
+            AI-powered quality check across clarity, testability, completeness, and scope.
+          </p>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="sm" className="h-7 w-7 p-0">
