@@ -34,10 +34,9 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
         onClick={toggle}
         className="flex items-center gap-2 w-full p-4 text-left hover:bg-blue-100/50 dark:hover:bg-blue-900/30 transition-colors rounded-lg">
 
-        {isOpen ?
-        <ChevronDown className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" /> :
-
-        <ChevronRight className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+        {isOpen
+          ? <ChevronDown key="chevron" className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+          : <ChevronRight key="chevron" className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
         }
         <Lightbulb className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
         <h3 className="text-base font-semibold text-foreground">Workflow Guide</h3>
