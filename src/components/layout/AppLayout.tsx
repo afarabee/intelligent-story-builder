@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Settings, 
-  GitBranch, 
-  FileText, 
+import {
+  Settings,
   Zap,
   FlaskConical,
   PanelLeft
@@ -35,10 +33,6 @@ export default function AppLayout({
   embedMode = false
 }: AppLayoutProps) {
   const [currentProject] = useState("E-commerce Platform");
-  const [connectionStatus] = useState({
-    github: true,
-    ado: true
-  });
   const [showSettings, setShowSettings] = useState(false);
 
   return (
@@ -72,18 +66,6 @@ export default function AppLayout({
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Connection Status */}
-          <div className="flex items-center gap-2">
-            <Badge variant={connectionStatus.github ? "default" : "secondary"} className="gap-1">
-              <GitBranch className="h-3 w-3" />
-              GitHub
-            </Badge>
-            <Badge variant={connectionStatus.ado ? "default" : "secondary"} className="gap-1">
-              <FileText className="h-3 w-3" />
-              ADO
-            </Badge>
-          </div>
-
           {/* Action Buttons */}
           <div className="flex items-center gap-1">
             {sidebarContent && onToggleSidebar && (

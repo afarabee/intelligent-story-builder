@@ -274,6 +274,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               )}
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 p-4 border border-t-0 rounded-b-lg space-y-4">
+              <p className="text-xs text-muted-foreground">Upload reference documents (PRDs, design specs, research) that the AI will use as context when generating stories.</p>
               <Button variant="outline" className="w-full" size="sm">
                 <Upload className="h-4 w-4 mr-2" />
                 Upload File
