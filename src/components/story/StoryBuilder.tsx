@@ -1971,7 +1971,7 @@ export function StoryBuilder({
 
           {/* Developer Notes - Always Visible */}
           <Collapsible open={devNotesOpen} onOpenChange={setDevNotesOpen}>
-            <Card className="border-l-4 border-l-slate-400 bg-slate-50/30 dark:bg-slate-950/10">
+            <Card>
               <CardHeader className="cursor-pointer">
                 <CollapsibleTrigger asChild>
                   <div className="flex items-center justify-between w-full">
