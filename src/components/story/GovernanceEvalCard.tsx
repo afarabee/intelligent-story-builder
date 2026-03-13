@@ -98,14 +98,8 @@ export function GovernanceEvalCard({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => onMenuAction?.("export")}>
-                Export Report
-              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onMenuAction?.("raw_scores")}>
                 View Raw Scores
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onMenuAction?.("reset")}>
-                Reset Evaluation
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

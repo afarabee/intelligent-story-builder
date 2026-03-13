@@ -87,8 +87,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
     try {
       // Simulate saving settings
       toast({
-        title: "Settings saved",
-        description: "Your project settings have been updated successfully.",
+        title: "Demo Mode",
+        description: "Settings are not persisted in demo mode. In production, these would be saved to your project.",
       });
       onClose();
     } catch (error) {
@@ -205,6 +205,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               )}
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 p-4 border border-t-0 rounded-b-lg space-y-6">
+              <p className="text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded px-3 py-2">Pre-filled with sample data for demo purposes.</p>
               {/* GitHub Section */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
@@ -275,6 +276,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 p-4 border border-t-0 rounded-b-lg space-y-4">
               <p className="text-xs text-muted-foreground">Upload reference documents (PRDs, design specs, research) that the AI will use as context when generating stories.</p>
+              <p className="text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded px-3 py-2">Sample files shown for demo purposes.</p>
               <Button variant="outline" className="w-full" size="sm">
                 <Upload className="h-4 w-4 mr-2" />
                 Upload File

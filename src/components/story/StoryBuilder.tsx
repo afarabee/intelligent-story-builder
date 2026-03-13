@@ -1291,6 +1291,10 @@ export function StoryBuilder({
     flashHighlight('acceptance-criteria');
     setIsGenerating(false);
     setDirtyCriteria(false);
+    toast({
+      title: "Sample Criteria Generated",
+      description: "Demo mode uses sample criteria. In production, criteria would be regenerated based on your current story."
+    });
   };
 
   const StatusIcon = ({ status }: {status: string;}) => {
@@ -1438,9 +1442,6 @@ export function StoryBuilder({
                     
                       </div>
                       <div className="flex items-center gap-1">
-                        <Button variant="ghost" size="sm" title="Preview">
-                          <Eye className="h-3 w-3" />
-                        </Button>
                         <Button
                       variant="ghost"
                       size="sm"
@@ -1979,9 +1980,8 @@ export function StoryBuilder({
                       <Code className="h-5 w-5" />
                       Developer Notes
                       {hasDevNotes &&
-                        <Badge variant="outline" className="gap-1">
-                          <GitBranch className="h-3 w-3" />
-                          From GitHub
+                        <Badge variant="secondary" className="gap-1 text-xs">
+                          Sample Data
                         </Badge>
                         }
                     </CardTitle>
@@ -1997,7 +1997,7 @@ export function StoryBuilder({
                           className="gap-2 bg-primary text-primary-foreground">
                           
                         {isGeneratingDevNotes ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Code className="h-3 w-3" />}
-                        {isGeneratingDevNotes ? "Scanning GitHub..." : "Step 6: Generate Dev Notes"}
+                        {isGeneratingDevNotes ? "Generating sample notes..." : "Step 6: Generate Dev Notes"}
                       </Button>
                       {devNotesOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </div>
@@ -2030,7 +2030,7 @@ export function StoryBuilder({
                     </div> :
 
                     <p className="text-sm text-muted-foreground italic">
-                      Technical context for development handoff. Generate notes to see relevant code snippets from your repository.
+                      Sample developer notes for demo purposes. In production, these would be pulled from your connected repository.
                     </p>
                     }
                 </CardContent>
