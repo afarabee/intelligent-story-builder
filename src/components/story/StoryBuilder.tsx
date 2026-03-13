@@ -1791,7 +1791,7 @@ export function StoryBuilder({
         <div className="grid gap-6 grid-cols-1">
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
+            <Card>
             <CardHeader>
               <CardTitle className="text-lg">Step 3: Complete User Story Details</CardTitle>
             </CardHeader>
