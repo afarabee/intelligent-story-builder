@@ -42,13 +42,16 @@ export default function AppLayout({
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <Zap className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-semibold">Story Generator</h1>
+            <div>
+              <h1 className="text-xl font-semibold leading-tight">Story Generator</h1>
+              <p className="text-xs text-muted-foreground">AI-Powered User Story Creation & Quality Validation</p>
+            </div>
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Badge variant="outline" className="gap-1 bg-amber-500/10 text-amber-600 border-amber-500/30 cursor-help">
                     <FlaskConical className="h-3 w-3" />
-                    Demo Mode
+                    Demo Mode — Simulated AI responses
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="max-w-xs">

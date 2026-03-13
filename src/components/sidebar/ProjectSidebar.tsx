@@ -204,24 +204,36 @@ export function ProjectSidebar({
           {/* Story Actions */}
           <div>
             <div className="space-y-1">
-              <Button 
-                variant="default" 
-                size="sm" 
-                className="w-full justify-start gap-2"
-                onClick={onNewStory}
-              >
-                <Plus className="h-4 w-4" />
-                New User Story
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="w-full justify-start gap-2"
-                onClick={onRestartStory}
-              >
-                <History className="h-4 w-4" />
-                Restart Story
-              </Button>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="w-full justify-start gap-2"
+                      onClick={onNewStory}
+                    >
+                      <Plus className="h-4 w-4" />
+                      New User Story
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right">Clear all fields and start fresh</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full justify-start gap-2"
+                      onClick={onRestartStory}
+                    >
+                      <History className="h-4 w-4" />
+                      Restart Story
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right">Re-run generation with current inputs</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </div>
           </div>
         </CardContent>
@@ -370,7 +382,7 @@ export function ProjectSidebar({
         <CardContent>
           {versions.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No versions saved yet.
+              No versions saved yet. Click "Save Version" after editing a story to track changes over time.
             </p>
           ) : (
             <div className="space-y-2">
