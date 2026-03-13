@@ -1361,7 +1361,7 @@ export function StoryBuilder({
 
       {/* Raw Input Zone */}
       {showRawInput &&
-        <Card className="border-l-4 border-l-blue-500 bg-card shadow-md">
+        <Card className="border-l-4 border-l-blue-500 bg-blue-50/30 dark:bg-blue-950/10">
           <CardHeader>
             <CardTitle className="text-lg">Step 1: Paste Your Requirements</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
@@ -1387,7 +1387,7 @@ export function StoryBuilder({
 
             <div>
               <Label>Upload Reference Files</Label>
-              <div className="mt-2 border-2 border-dashed border-blue-300 dark:border-blue-700 bg-blue-50/50 dark:bg-blue-950/20 rounded-lg p-4 text-center">
+              <div className="mt-2 border-2 border-dashed border-muted rounded-lg p-4 text-center">
                 <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm text-muted-foreground mb-2">Drop PDFs, DOCs, or images here</p>
                 <Button
@@ -1446,7 +1446,7 @@ export function StoryBuilder({
 
 
             {/* Run Mode Toggle */}
-            <div className="p-3 border border-blue-200 dark:border-blue-800 rounded-lg bg-card shadow-sm space-y-2">
+            <div className="p-3 border rounded-lg bg-muted/30 space-y-2">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium">Mode:</Label>
