@@ -109,7 +109,7 @@ They should see an error if login fails and access the app if it succeeds.`,
   // === LOW QUALITY PRESETS ===
   {
     id: 'low-fail-dor',
-    name: 'Low - Customer Login',
+    name: 'Low - Customer Login (Fail DoR)',
     description: 'Minimal login input with almost no detail. Expected outcome: FAIL DoR.',
     rawInput: `Build a login feature for users.
 
