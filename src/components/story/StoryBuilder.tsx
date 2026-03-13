@@ -1387,7 +1387,7 @@ export function StoryBuilder({
 
             <div>
               <Label>Upload Reference Files</Label>
-              <div className="mt-2 border-2 border-dashed border-muted rounded-lg p-4 text-center">
+              <div className="mt-2 border-2 border-dashed border-blue-300 dark:border-blue-700 bg-blue-50/50 dark:bg-blue-950/20 rounded-lg p-4 text-center">
                 <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm text-muted-foreground mb-2">Drop PDFs, DOCs, or images here</p>
                 <Button
