@@ -1,34 +1,15 @@
 
 
-## Add "In Progress" Animation to Fix with AI
+## Add "(Fail DoR)" Suffix to Fail-Inducing Presets
 
-### Problem
-When the user clicks "Fix with AI", the only feedback is a small spinning icon on the button and "Fixing…" text. This is easy to miss — the user needs a more prominent visual indicator that work is happening.
+Based on the preset IDs and descriptions, the presets expected to fail DoR are:
 
-### Approach
-Add an animated progress banner inside the `DoRStatusCard` that appears when `isFixing` is true. This will sit between the fail reasons and the button, showing a pulsing Sparkles icon with a rotating status message (similar to the existing `GeneratingOverlay` pattern but compact/inline).
+1. **`low-fail-dor`** — `Low - Customer Login` → `Low - Customer Login (Fail DoR)`
+2. **`low-quality-notifications`** — `Low - Notifications` → `Low - Notifications (Fail DoR)`
+3. **`compare_login_low`** — `Compare - Login (Low)` → `Compare - Login (Low) (Fail DoR)`
 
-### Changes
+The medium presets (`medium-fail-dor` and `medium-strong-prompt`) have descriptions saying "may vary" and "tests how AI fills in gaps" — so they're borderline, not definitively fail. I'll leave those as-is unless you want them tagged too.
 
-**`src/components/story/DoRStatusCard.tsx`**
-- Add a `useState` + `useEffect` for rotating messages (e.g. "Rewriting acceptance criteria…", "Checking testability…", "Almost done…")
-- When `isFixing` is true, render an animated banner below the fail reasons:
-  - Purple/blue gradient background with subtle pulse animation
-  - Sparkles icon with `animate-pulse`
-  - Rotating status message with fade transition
-  - Small animated dots indicator
-- Keep the existing disabled button below it (with spinner) for consistency
-- Import `useState`, `useEffect` from React
-
-The banner will look like:
-```text
-┌─────────────────────────────────┐
-│  ✨ Rewriting acceptance        │
-│     criteria…                   │
-│     ● ● ●                      │
-└─────────────────────────────────┘
-```
-
-### Files to modify
-- `src/components/story/DoRStatusCard.tsx` — add in-progress animation banner
+### File Changed
+- `src/types/preset.ts` — update the `name` field on lines 112, 122, and 160.
 
