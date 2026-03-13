@@ -172,7 +172,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               </div>
 
               <div>
-                <Label htmlFor="ai-style">Style Guidelines</Label>
+                <Label htmlFor="ai-style">Style Guidelines (Optional)</Label>
                 <p className="text-xs text-muted-foreground mt-1">Rules for how acceptance criteria and stories should be written.</p>
                 <Textarea
                   id="ai-style"
@@ -183,7 +183,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               </div>
 
               <div>
-                <Label htmlFor="interaction-rules">Interaction Rules</Label>
+                <Label htmlFor="interaction-rules">Interaction Rules (Optional)</Label>
                 <p className="text-xs text-muted-foreground mt-1">Guardrails for AI behavior, e.g. "Always include security considerations."</p>
                 <Textarea
                   id="interaction-rules"

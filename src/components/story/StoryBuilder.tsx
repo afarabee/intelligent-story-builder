@@ -1339,15 +1339,21 @@ export function StoryBuilder({
           </div>
           
           <div className="flex items-center gap-2">
-            <Button
-              onClick={() => {setChatButtonPulse(false);onToggleChat?.();}}
-              variant={showChat ? "default" : "outline"}
-              className={cn("gap-2 bg-primary text-primary-foreground", chatButtonPulse && "animate-btn-glow")}
-              title="Open Story Refinement Chat">
-              
-              <MessageSquare className="h-4 w-4" />
-              Chat
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    onClick={() => {setChatButtonPulse(false);onToggleChat?.();}}
+                    variant={showChat ? "default" : "outline"}
+                    className={cn("gap-2 bg-primary text-primary-foreground", chatButtonPulse && "animate-btn-glow")}>
+
+                    <MessageSquare className="h-4 w-4" />
+                    Chat
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Refine your story with AI assistance</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         </div>
         }
@@ -1392,7 +1398,7 @@ export function StoryBuilder({
             </div>
 
             <div>
-              <Label>Upload Reference Files</Label>
+              <Label>Upload Reference Files (Optional)</Label>
               <div className="mt-2 border-2 border-dashed border-muted rounded-lg p-4 text-center">
                 <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm text-muted-foreground mb-2">Drop PDFs, DOCs, or images here</p>
@@ -1425,7 +1431,7 @@ export function StoryBuilder({
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium truncate">{file.name}</p>
                         <Input
-                      placeholder="Add description..."
+                      placeholder="Add description (optional)..."
                       value={file.description}
                       onChange={(e) => updateFileDescription(file.id, e.target.value)}
                       className="text-xs mt-1" />
@@ -2024,7 +2030,7 @@ export function StoryBuilder({
                     </div> :
 
                     <p className="text-sm text-muted-foreground italic">
-                      Generate developer notes to see relevant code snippets and technical context
+                      Technical context for development handoff. Generate notes to see relevant code snippets from your repository.
                     </p>
                     }
                 </CardContent>
@@ -2056,7 +2062,7 @@ export function StoryBuilder({
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="tags-input">Tags</Label>
+                  <Label htmlFor="tags-input">Tags (Optional)</Label>
                   <Input id="tags-input" placeholder="frontend, auth, registration" />
                 </div>
               </div>
