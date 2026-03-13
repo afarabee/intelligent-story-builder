@@ -1863,7 +1863,7 @@ export function StoryBuilder({
           {/* AC + Governance Eval side-by-side */}
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
             {/* Acceptance Criteria */}
-            <Card className="border-l-4 border-l-amber-500 bg-amber-50/30 dark:bg-amber-950/10">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
