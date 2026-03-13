@@ -119,7 +119,7 @@ It should work well and be secure.`,
   },
   {
     id: 'low-quality-notifications',
-    name: 'Low - Notifications',
+    name: 'Low - Notifications (Fail DoR)',
     description: 'Vague notification input. Tests AI handling of ambiguous requirements.',
     rawInput: `Add notifications so users know what's going on.
 
