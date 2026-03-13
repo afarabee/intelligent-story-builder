@@ -47,44 +47,30 @@ Target users:
     models: ['openai:gpt-5-nano'],
   },
   {
-    id: 'high-quality-refund',
-    name: 'High - Refund Request',
-    description: 'Comprehensive refund input with clear requirements. Expected outcome: PASS DoR.',
-    rawInput: `We need a self-service refund request feature in our e-commerce portal.
+    id: 'high-fail-dor',
+    name: 'High - Refund Request (Fail DoR)',
+    description: 'Sounds sophisticated but lacks testable criteria, clear actors, and measurable outcomes. Expected outcome: FAIL DoR.',
+    rawInput: `We need a comprehensive refund management solution that provides a seamless and intuitive experience for handling all types of returns and refunds across the platform.
 
-Goal:
-Allow a logged-in customer to request a refund for an order item within the allowed policy window.
+The system should be smart enough to handle various refund scenarios automatically and ensure customer satisfaction while protecting the business from fraud.
 
-Context:
-- Orders may contain multiple items
-- Refund eligibility depends on:
-  - item status (delivered)
-  - time since delivery (<= 30 days)
-  - item category exclusions (final sale items are not eligible)
+Key expectations:
+- The refund process should feel effortless and modern
+- It should integrate well with our existing infrastructure
+- Everything should be handled securely and efficiently
+- The solution should be scalable and future-proof
+- Customer experience should be best-in-class
 
-Functional requirements:
-- Customer can open an order and choose an item to request a refund
-- System checks eligibility rules and shows eligibility outcome before submission
-- Customer must provide a reason (dropdown) and optional comments
-- On submit, system creates a refund request record and shows confirmation with a tracking ID
-- Customer can view refund request status (Submitted, Under Review, Approved, Denied, Completed)
-
-Non-functional requirements:
-- Confirmation should be shown immediately after submission
-- Do not expose internal fraud/risk logic to the user
-
-Out of scope:
-- Automated approval decisions
-- Chargebacks`,
+Make sure it covers edge cases and works reliably under all conditions.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
 
   // === MEDIUM QUALITY PRESETS ===
   {
-    id: 'medium-fail-dor',
+    id: 'medium-pass',
     name: 'Medium - Customer Login',
-    description: 'Medium-quality login input with some gaps. Expected outcome: may vary.',
+    description: 'Moderate detail with some gaps but enough substance to pass. Expected outcome: PASS DoR.',
     rawInput: `Users need to be able to log into the system and see their dashboard.
 
 They should use an email and password to sign in.
@@ -96,17 +82,30 @@ Make sure the login works securely and doesn't take too long.`,
     models: ['openai:gpt-5-nano'],
   },
   {
-    id: 'medium-strong-prompt',
-    name: 'Medium - Customer Login (Detailed)',
-    description: 'Mediocre input with minimal detail. Tests how AI fills in gaps.',
-    rawInput: `Users need to log in to the app using their credentials.
+    id: 'medium-fail-dor-notifications',
+    name: 'Medium - Notifications (Fail DoR)',
+    description: 'Moderately vague notification input with no testable criteria. Expected outcome: FAIL DoR.',
+    rawInput: `Set up notifications for the app so users get updates about important things happening in the system.
 
-They should see an error if login fails and access the app if it succeeds.`,
+The notifications should be timely and relevant. Users shouldn't feel overwhelmed but also shouldn't miss anything critical.
+
+It should work across different channels and feel natural to the user experience.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
 
   // === LOW QUALITY PRESETS ===
+  {
+    id: 'low-pass',
+    name: 'Low - Notifications',
+    description: 'Brief but contains enough actionable detail to pass. Expected outcome: PASS DoR.',
+    rawInput: `Add email notifications when a user's order status changes.
+
+Send an email for: order confirmed, order shipped, order delivered.
+Each email should include the order number and current status.`,
+    mode: 'single',
+    models: ['openai:gpt-5-nano'],
+  },
   {
     id: 'low-fail-dor',
     name: 'Low - Customer Login (Fail DoR)',
@@ -114,16 +113,6 @@ They should see an error if login fails and access the app if it succeeds.`,
     rawInput: `Build a login feature for users.
 
 It should work well and be secure.`,
-    mode: 'single',
-    models: ['openai:gpt-5-nano'],
-  },
-  {
-    id: 'low-quality-notifications',
-    name: 'Low - Notifications (Fail DoR)',
-    description: 'Vague notification input. Tests AI handling of ambiguous requirements.',
-    rawInput: `Add notifications so users know what's going on.
-
-It should be good and not annoying.`,
     mode: 'single',
     models: ['openai:gpt-5-nano'],
   },
