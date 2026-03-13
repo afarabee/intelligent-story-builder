@@ -29,16 +29,16 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
   }, []);
 
   return (
-    <div className="rounded-lg bg-blue-50 border border-blue-200 dark:bg-blue-950/30 dark:border-blue-800 mb-6">
+    <div className="rounded-lg bg-card border border-border mb-6">
       <button
         onClick={toggle}
-        className="flex items-center gap-2 w-full p-4 text-left hover:bg-blue-100/50 dark:hover:bg-blue-900/30 transition-colors rounded-lg">
+        className="flex items-center gap-2 w-full p-4 text-left hover:bg-accent/50 transition-colors rounded-lg">
 
         {isOpen
-          ? <ChevronDown key="chevron" className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
-          : <ChevronRight key="chevron" className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+          ? <ChevronDown key="chevron" className="h-5 w-5 text-primary shrink-0" />
+          : <ChevronRight key="chevron" className="h-5 w-5 text-primary shrink-0" />
         }
-        <Lightbulb className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+        <Lightbulb className="h-5 w-5 text-primary shrink-0" />
         <h3 className="text-base font-semibold text-foreground">Workflow Guide</h3>
       </button>
 
@@ -48,19 +48,19 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
         }>
 
         <div className="px-5 pb-5">
-          <p className="text-slate-600 dark:text-slate-300 mb-4">
+          <p className="text-muted-foreground mb-4">
             Follow these steps to create, refine, and push high-quality user stories.
           </p>
 
           {/* Step 0 — Project Settings callout */}
-          <div className="flex items-start gap-2 mb-3 p-2 rounded-md bg-blue-100/50 dark:bg-blue-900/20">
-            <Settings className="h-4 w-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+          <div className="flex items-start gap-2 mb-3 p-2 rounded-md bg-accent">
+            <Settings className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <p className="text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Set up your project</span> — Open <span className="font-medium text-foreground">Project Settings</span> (gear icon) to configure your project name, description, and tone for more relevant story generation.
             </p>
           </div>
 
-          <ol className="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+          <ol className="space-y-3 text-sm text-muted-foreground list-decimal list-inside">
             <li>
               <span className="font-medium text-foreground">Paste your requirements</span> — Enter raw specs or context, select your model(s), and click <span className="font-medium text-foreground">Generate</span>.
             </li>
@@ -69,7 +69,7 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
               <ul className="ml-6 mt-1.5 space-y-1 list-disc list-inside">
                 <li>Check the <span className="font-medium text-foreground">DoR status card</span> for pass/fail</li>
                 <li>Review eval scores and flagged items</li>
-                <li>Open the <span className="font-semibold text-blue-600 dark:text-blue-400">Chat panel</span> to ask questions, iterate on acceptance criteria, and improve story quality</li>
+                <li>Open the <span className="font-semibold text-primary">Chat panel</span> to ask questions, iterate on acceptance criteria, and improve story quality</li>
                 <li>Try <span className="font-medium text-foreground">"Fix DoR"</span> on failing stories to auto-repair</li>
               </ul>
             </li>
@@ -78,9 +78,9 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
             </li>
           </ol>
 
-          <Separator className="my-4 bg-blue-200 dark:bg-blue-800" />
+          <Separator className="my-4" />
 
-          <p className="text-muted-foreground text-sm font-semibold p-2 rounded-md bg-blue-100/50 dark:bg-blue-900/20">
+          <p className="text-muted-foreground text-sm font-semibold p-2 rounded-md bg-accent">
             💡 Tip: Use the sidebar presets to quickly try example inputs.
           </p>
         </div>

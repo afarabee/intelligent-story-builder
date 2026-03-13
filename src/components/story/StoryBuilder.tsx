@@ -2039,7 +2039,7 @@ export function StoryBuilder({
           </Collapsible>
 
           {/* Push to ADO - Always Visible */}
-          <Card className="border-l-4 border-l-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/10">
+          <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <FileText className="h-5 w-5" />
