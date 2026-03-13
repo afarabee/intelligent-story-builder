@@ -81,7 +81,7 @@ export function GovernanceEvalCard({
   const passed = !evalResult.needs_review;
 
   return (
-    <Card className="h-fit border-l-4 border-l-purple-500 bg-purple-50/30 dark:bg-purple-950/10">
+    <Card className="h-fit border-l-4 border-l-purple-500 bg-purple-50/50 shadow-sm dark:bg-purple-950/10 dark:shadow-none">
       <CardHeader className="pb-3 pt-4 px-4">
         <CardTitle className="text-sm flex items-center justify-between">
           <div className="flex items-center gap-2">
