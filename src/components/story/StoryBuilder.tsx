@@ -1043,6 +1043,12 @@ export function StoryBuilder({
       setUploadedFiles((prev) => [...prev, newFile]);
     });
 
+    const fileCount = files.length;
+    toast({
+      title: "Files uploaded",
+      description: `${fileCount} file${fileCount !== 1 ? 's' : ''} added as reference context.`
+    });
+
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -1527,6 +1533,11 @@ export function StoryBuilder({
             <p className="text-xs text-muted-foreground text-center mt-2">
               Generates a structured user story with title, description, acceptance criteria, quality scoring, and Definition of Ready check.
             </p>
+            {!rawInput.trim() && !isGenerating && (
+              <p className="text-xs text-orange-600 dark:text-orange-400 text-center mt-1">
+                Paste your requirements above to enable generation
+              </p>
+            )}
           </CardContent>
         </Card>
         }
@@ -1559,6 +1570,7 @@ export function StoryBuilder({
       {storyGenerated && !isGenerating && runs.length === 2 && !isEditingFromCompare &&
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">Compare Generated Stories</h3>
+          <p className="text-sm text-muted-foreground -mt-2">Side-by-side comparison — review both stories and select the one that best fits your needs.</p>
           <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
             {runs.map((run) =>
             <ComparePanel
