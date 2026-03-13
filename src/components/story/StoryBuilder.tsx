@@ -1608,7 +1608,7 @@ export function StoryBuilder({
 
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
+            <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 User Story Details
