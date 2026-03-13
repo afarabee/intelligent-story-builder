@@ -1446,7 +1446,7 @@ export function StoryBuilder({
 
 
             {/* Run Mode Toggle */}
-            <div className="p-3 border rounded-lg bg-muted/30 space-y-2">
+            <div className="p-3 border border-blue-200 dark:border-blue-800 rounded-lg bg-card shadow-sm space-y-2">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium">Mode:</Label>
