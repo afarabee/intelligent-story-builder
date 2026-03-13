@@ -5,8 +5,8 @@ import {
   Settings,
   Zap,
   FlaskConical,
-  PanelLeft
-} from "lucide-react";
+  PanelLeft } from
+"lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { SettingsModal } from "@/components/settings/SettingsModal";
@@ -43,7 +43,7 @@ export default function AppLayout({
           <div className="flex items-center gap-2">
             <Zap className="h-6 w-6 text-primary" />
             <div>
-              <h1 className="text-xl font-semibold leading-tight">Story Generator</h1>
+              <h1 className="text-xl font-semibold leading-tight">Intelligent Story Generator</h1>
               <p className="text-xs text-muted-foreground">AI-Powered User Story Creation & Quality Validation</p>
             </div>
             <TooltipProvider>
@@ -71,17 +71,17 @@ export default function AppLayout({
         <div className="flex items-center gap-3">
           {/* Action Buttons */}
           <div className="flex items-center gap-1">
-            {sidebarContent && onToggleSidebar && (
-              <Button variant="ghost" size="icon-sm" title={showSidebar ? "Hide Sidebar" : "Show Sidebar"} onClick={onToggleSidebar}>
+            {sidebarContent && onToggleSidebar &&
+            <Button variant="ghost" size="icon-sm" title={showSidebar ? "Hide Sidebar" : "Show Sidebar"} onClick={onToggleSidebar}>
                 <PanelLeft className="h-4 w-4" />
               </Button>
-            )}
+            }
             <Button
-              variant="ghost" 
-              size="icon-sm" 
+              variant="ghost"
+              size="icon-sm"
               title="Settings"
-              onClick={() => setShowSettings(true)}
-            >
+              onClick={() => setShowSettings(true)}>
+              
               <Settings className="h-4 w-4" />
             </Button>
           </div>
@@ -91,11 +91,11 @@ export default function AppLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex">
         {/* Sidebar — hidden in embed mode */}
-        {!embedMode && sidebarContent && showSidebar && (
-          <aside className="w-72 border-r border-border bg-card">
+        {!embedMode && sidebarContent && showSidebar &&
+        <aside className="w-72 border-r border-border bg-card">
             {sidebarContent}
           </aside>
-        )}
+        }
 
         {/* Main Content */}
         <main className={cn(
@@ -107,22 +107,22 @@ export default function AppLayout({
         </main>
 
         {/* Chat Panel */}
-        {showChat && (
-          <div className={cn(
-            "border-l border-border bg-card fixed right-0 bottom-0 overflow-auto animate-slide-in-right z-10 transition-all duration-300",
-            embedMode ? "top-0" : "top-16",
-            chatCollapsed ? "w-12" : "w-96"
-          )}>
+        {showChat &&
+        <div className={cn(
+          "border-l border-border bg-card fixed right-0 bottom-0 overflow-auto animate-slide-in-right z-10 transition-all duration-300",
+          embedMode ? "top-0" : "top-16",
+          chatCollapsed ? "w-12" : "w-96"
+        )}>
             {chatContent}
           </div>
-        )}
+        }
       </div>
 
       {/* Settings Modal */}
-      <SettingsModal 
-        isOpen={showSettings} 
-        onClose={() => setShowSettings(false)} 
-      />
-    </div>
-  );
+      <SettingsModal
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)} />
+      
+    </div>);
+
 }
