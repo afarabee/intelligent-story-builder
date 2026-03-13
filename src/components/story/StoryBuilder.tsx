@@ -1361,7 +1361,7 @@ export function StoryBuilder({
 
       {/* Raw Input Zone */}
       {showRawInput &&
-        <Card className="border-l-4 border-l-blue-500 bg-blue-50/50 dark:bg-blue-950/10">
+        <Card className="border-l-4 border-l-blue-500 bg-blue-50/30 dark:bg-blue-950/10">
           <CardHeader>
             <CardTitle className="text-lg">Step 1: Paste Your Requirements</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
@@ -1590,7 +1590,7 @@ export function StoryBuilder({
 
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/50 shadow-sm dark:bg-emerald-950/10 dark:shadow-none">
+            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 User Story Details
@@ -1669,7 +1669,7 @@ export function StoryBuilder({
           {/* AC + Governance Eval side-by-side */}
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
             {/* Acceptance Criteria */}
-            <Card className="border-l-4 border-l-amber-500 bg-amber-50/50 shadow-sm dark:bg-amber-950/10 dark:shadow-none">
+            <Card className="border-l-4 border-l-amber-500 bg-amber-50/30 dark:bg-amber-950/10">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1773,7 +1773,7 @@ export function StoryBuilder({
         <div className="grid gap-6 grid-cols-1">
           {/* Main Story Content */}
           <div className="space-y-6 col-span-1">
-            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/50 shadow-sm dark:bg-emerald-950/10 dark:shadow-none">
+            <Card className="border-l-4 border-l-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10">
             <CardHeader>
               <CardTitle className="text-lg">Step 3: Complete User Story Details</CardTitle>
             </CardHeader>
@@ -1845,7 +1845,7 @@ export function StoryBuilder({
           {/* AC + Governance Eval side-by-side */}
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4">
             {/* Acceptance Criteria */}
-            <Card className="border-l-4 border-l-amber-500 bg-amber-50/50 shadow-sm dark:bg-amber-950/10 dark:shadow-none">
+            <Card className="border-l-4 border-l-amber-500 bg-amber-50/30 dark:bg-amber-950/10">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1953,7 +1953,7 @@ export function StoryBuilder({
 
           {/* Developer Notes - Always Visible */}
           <Collapsible open={devNotesOpen} onOpenChange={setDevNotesOpen}>
-            <Card className="border-l-4 border-l-slate-400 bg-slate-50/50 shadow-sm dark:bg-slate-950/10 dark:shadow-none">
+            <Card className="border-l-4 border-l-slate-400 bg-slate-50/30 dark:bg-slate-950/10">
               <CardHeader className="cursor-pointer">
                 <CollapsibleTrigger asChild>
                   <div className="flex items-center justify-between w-full">
@@ -2021,7 +2021,7 @@ export function StoryBuilder({
           </Collapsible>
 
           {/* Push to ADO - Always Visible */}
-          <Card className="border-l-4 border-l-indigo-500 bg-indigo-50/50 shadow-sm dark:bg-indigo-950/10 dark:shadow-none">
+          <Card className="border-l-4 border-l-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/10">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <FileText className="h-5 w-5" />

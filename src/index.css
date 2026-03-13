@@ -11,10 +11,10 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 214 32% 91%;
+    --background: 209 40% 96%;
     --foreground: 222 47% 11%;
 
-    --card: 210 40% 99%;
+    --card: 210 40% 98%;
     --card-foreground: 222 47% 11%;
 
     --popover: 214 31% 91%;
