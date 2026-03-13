@@ -157,7 +157,7 @@ Make sure errors are handled.`,
   },
   {
     id: 'compare_login_low',
-    name: 'Compare - Login (Low)',
+    name: 'Compare - Login (Low) (Fail DoR)',
     description: 'Side-by-side comparison using low-quality login input to demonstrate model differences and eval contrast.',
     rawInput: `Users need to log in.`,
     mode: 'compare',
