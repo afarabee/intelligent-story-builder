@@ -1361,7 +1361,7 @@ export function StoryBuilder({
 
       {/* Raw Input Zone */}
       {showRawInput &&
-        <Card className="border-l-4 border-l-blue-500 bg-blue-50/30 dark:bg-blue-950/10">
+        <Card className="border-l-4 border-l-blue-500 bg-card shadow-md">
           <CardHeader>
             <CardTitle className="text-lg">Step 1: Paste Your Requirements</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
