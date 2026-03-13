@@ -109,7 +109,7 @@ They should see an error if login fails and access the app if it succeeds.`,
   // === LOW QUALITY PRESETS ===
   {
     id: 'low-fail-dor',
-    name: 'Low - Customer Login',
+    name: 'Low - Customer Login (Fail DoR)',
     description: 'Minimal login input with almost no detail. Expected outcome: FAIL DoR.',
     rawInput: `Build a login feature for users.
 
@@ -119,7 +119,7 @@ It should work well and be secure.`,
   },
   {
     id: 'low-quality-notifications',
-    name: 'Low - Notifications',
+    name: 'Low - Notifications (Fail DoR)',
     description: 'Vague notification input. Tests AI handling of ambiguous requirements.',
     rawInput: `Add notifications so users know what's going on.
 
@@ -157,7 +157,7 @@ Make sure errors are handled.`,
   },
   {
     id: 'compare_login_low',
-    name: 'Compare - Login (Low)',
+    name: 'Compare - Login (Low) (Fail DoR)',
     description: 'Side-by-side comparison using low-quality login input to demonstrate model differences and eval contrast.',
     rawInput: `Users need to log in.`,
     mode: 'compare',
