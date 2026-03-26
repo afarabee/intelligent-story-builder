@@ -80,9 +80,11 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
 
           <Separator className="my-4" />
 
-          <p className="text-muted-foreground text-sm font-semibold p-2 rounded-md bg-accent">
-            💡 Tip: Use the sidebar presets to quickly try example inputs.
-          </p>
+          <div className="p-3 rounded-md border border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20">
+            <p className="text-sm font-semibold text-amber-800 dark:text-amber-200">
+              💡 Tip: Use the sidebar presets to quickly try example inputs.
+            </p>
+          </div>
         </div>
       </div>
     </div>);
