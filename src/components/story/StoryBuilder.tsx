@@ -153,6 +153,7 @@ import { Preset, PRESETS } from "@/types/preset";
 interface StoryBuilderProps {
   showChat?: boolean;
   onToggleChat?: () => void;
+  onOpenChat?: () => void;
   onSetApplySuggestionHandler?: (
   handler: (type: string, content: string) => void,
   restoreHandler?: (version: StoryVersion) => void,

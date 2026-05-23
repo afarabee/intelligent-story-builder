@@ -6,6 +6,7 @@ const STORAGE_KEY = "isb-workflow-guide-collapsed";
 
 interface WorkflowGuideProps {
   defaultOpen?: boolean;
+  onOpenChat?: () => void;
 }
 
 export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {

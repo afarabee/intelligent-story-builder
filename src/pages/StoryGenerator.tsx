@@ -115,6 +115,11 @@ const StoryGenerator = () => {
     setChatCollapsed(prev => !prev);
   };
 
+  const handleOpenChat = () => {
+    setShowChat(true);
+    setChatCollapsed(false);
+  };
+
   const handleToggleChat = () => {
     const next = !showChat;
     setShowChat(next);
