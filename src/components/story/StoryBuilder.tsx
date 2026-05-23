@@ -179,6 +179,7 @@ interface StoryBuilderProps {
 export function StoryBuilder({
   showChat = false,
   onToggleChat,
+  onOpenChat,
   onSetApplySuggestionHandler,
   onSetRestartStoryHandler,
   onNewStory,
