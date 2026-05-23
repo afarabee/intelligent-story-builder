@@ -653,6 +653,39 @@ serve(async (req) => {
       models = [],
     } = body;
 
+    // ---- Input validation (security hardening) ----
+    const ALLOWED_MODELS = new Set([
+      "openai:gpt-5-nano",
+      "openai:gpt-5-mini",
+      "google:gemini-2.5-flash-lite",
+      "google:gemini-2.5-flash",
+    ]);
+    const MAX_RAW_INPUT = 5000;
+
+    if (run_mode !== "single" && run_mode !== "compare") {
+      return new Response(JSON.stringify({ error: "Invalid run_mode" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!Array.isArray(models) || models.length > 2) {
+      return new Response(JSON.stringify({ error: "models must be an array of at most 2 entries" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    for (const m of models) {
+      if (typeof m !== "string" || !ALLOWED_MODELS.has(m)) {
+        return new Response(JSON.stringify({ error: `Model not allowed: ${m}` }), {
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+    if (typeof raw_input !== "string" || raw_input.length > MAX_RAW_INPUT) {
+      return new Response(JSON.stringify({ error: `raw_input must be a string up to ${MAX_RAW_INPUT} chars` }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    // ---- End validation ----
+
     // customPrompt removed — story-level prompts are no longer supported
 
     // Default models based on run_mode (using cheapest options)
