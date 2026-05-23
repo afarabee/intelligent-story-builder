@@ -115,6 +115,11 @@ const StoryGenerator = () => {
     setChatCollapsed(prev => !prev);
   };
 
+  const handleOpenChat = () => {
+    setShowChat(true);
+    setChatCollapsed(false);
+  };
+
   const handleToggleChat = () => {
     const next = !showChat;
     setShowChat(next);
@@ -220,6 +225,7 @@ const StoryGenerator = () => {
         onStoryGenerated={handleStoryGenerated}
         showChat={showChat}
         onToggleChat={handleToggleChat}
+        onOpenChat={handleOpenChat}
         onStoryUpdate={setStory}
         onVersionsChange={handleVersionsChange}
         onSetApplySuggestionHandler={(applyHandler, restoreHandler, undoHandler) => {

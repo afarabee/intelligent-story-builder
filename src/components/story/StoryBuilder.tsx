@@ -153,6 +153,7 @@ import { Preset, PRESETS } from "@/types/preset";
 interface StoryBuilderProps {
   showChat?: boolean;
   onToggleChat?: () => void;
+  onOpenChat?: () => void;
   onSetApplySuggestionHandler?: (
   handler: (type: string, content: string) => void,
   restoreHandler?: (version: StoryVersion) => void,
@@ -178,6 +179,7 @@ interface StoryBuilderProps {
 export function StoryBuilder({
   showChat = false,
   onToggleChat,
+  onOpenChat,
   onSetApplySuggestionHandler,
   onSetRestartStoryHandler,
   onNewStory,
@@ -1373,7 +1375,7 @@ export function StoryBuilder({
       />
 
       {/* Workflow Guide */}
-      {showWorkflowGuide && <WorkflowGuide />}
+      {showWorkflowGuide && <WorkflowGuide onOpenChat={onOpenChat} />}
 
       {/* Raw Input Zone */}
       {showRawInput &&

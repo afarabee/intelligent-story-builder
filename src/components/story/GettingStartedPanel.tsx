@@ -6,9 +6,10 @@ const STORAGE_KEY = "isb-workflow-guide-collapsed";
 
 interface WorkflowGuideProps {
   defaultOpen?: boolean;
+  onOpenChat?: () => void;
 }
 
-export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
+export function WorkflowGuide({ defaultOpen, onOpenChat }: WorkflowGuideProps) {
   const [isOpen, setIsOpen] = useState(() => {
     // If defaultOpen is explicitly passed (e.g. embed mode), use that
     if (defaultOpen !== undefined) return defaultOpen;
@@ -69,7 +70,7 @@ export function WorkflowGuide({ defaultOpen }: WorkflowGuideProps) {
               <ul className="ml-6 mt-1.5 space-y-1 list-disc list-inside">
                 <li>Check the <span className="font-medium text-foreground">DoR status card</span> for pass/fail</li>
                 <li>Review eval scores and flagged items</li>
-                <li>Open the <span className="font-semibold text-primary">Chat panel</span> to ask questions, iterate on acceptance criteria, and improve story quality</li>
+                <li>Open the <button onClick={onOpenChat} className="font-semibold text-primary hover:underline cursor-pointer bg-transparent border-none p-1 -m-1 rounded">Chat panel</button> to ask questions, iterate on acceptance criteria, and improve story quality</li>
                 <li>Try <span className="font-medium text-foreground">"Fix DoR"</span> on failing stories to auto-repair</li>
               </ul>
             </li>
