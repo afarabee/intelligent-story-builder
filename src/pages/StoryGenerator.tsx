@@ -225,6 +225,7 @@ const StoryGenerator = () => {
         onStoryGenerated={handleStoryGenerated}
         showChat={showChat}
         onToggleChat={handleToggleChat}
+        onOpenChat={handleOpenChat}
         onStoryUpdate={setStory}
         onVersionsChange={handleVersionsChange}
         onSetApplySuggestionHandler={(applyHandler, restoreHandler, undoHandler) => {

@@ -1375,7 +1375,7 @@ export function StoryBuilder({
       />
 
       {/* Workflow Guide */}
-      {showWorkflowGuide && <WorkflowGuide />}
+      {showWorkflowGuide && <WorkflowGuide onOpenChat={onOpenChat} />}
 
       {/* Raw Input Zone */}
       {showRawInput &&
