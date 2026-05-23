@@ -197,6 +197,37 @@ serve(async (req) => {
       });
     }
 
+    // ---- Input validation (security hardening) ----
+    const ALLOWED_MODELS = new Set([
+      "openai:gpt-5-nano",
+      "openai:gpt-5-mini",
+      "google:gemini-2.5-flash-lite",
+      "google:gemini-2.5-flash",
+    ]);
+    if (typeof model_id !== "string" || !ALLOWED_MODELS.has(model_id)) {
+      return new Response(JSON.stringify({ error: `Model not allowed: ${model_id}` }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (
+      typeof final_story.title !== "string" || final_story.title.length > 300 ||
+      typeof final_story.description !== "string" || final_story.description.length > 3000 ||
+      !Array.isArray(final_story.acceptance_criteria) ||
+      final_story.acceptance_criteria.length > 20 ||
+      final_story.acceptance_criteria.some((ac: unknown) => typeof ac !== "string" || (ac as string).length > 500)
+    ) {
+      return new Response(JSON.stringify({ error: "final_story exceeds size limits" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!Array.isArray(fail_reasons) || fail_reasons.length > 20 ||
+        fail_reasons.some((r: unknown) => typeof r !== "string" || (r as string).length > 500)) {
+      return new Response(JSON.stringify({ error: "fail_reasons exceeds size limits" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    // ---- End validation ----
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ error: "LOVABLE_API_KEY not configured" }), {
