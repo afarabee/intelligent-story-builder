@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -12,8 +13,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Layers, Boxes, FileText, ArrowRight } from "lucide-react";
+import { Layers, Boxes, FileText, ArrowRight, Upload, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { parseUploadedFile, SUPPORTED_EXTENSIONS } from "@/lib/parseUploadedFile";
 
 // Hardcoded list of ETHOS epics for the parent-Epic picker.
 // TODO: replace with dynamic list when Supabase persistence ships.
@@ -64,11 +66,67 @@ const MODE_CARDS: ModeCard[] = [
   },
 ];
 
+type UploadedFile = {
+  name: string;
+  size: number;
+  format: string;
+  chars: number;
+};
+
 const Builder = () => {
   const navigate = useNavigate();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [rawInput, setRawInput] = useState("");
   const [selectedType, setSelectedType] = useState<WorkItemType>("epic");
   const [parentEpic, setParentEpic] = useState<string>("none");
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
+  const [uploading, setUploading] = useState(false);
+
+  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploading(true);
+    const successes: UploadedFile[] = [];
+    const failures: string[] = [];
+    let appendText = "";
+
+    for (const file of Array.from(files)) {
+      try {
+        const parsed = await parseUploadedFile(file);
+        successes.push({
+          name: parsed.name,
+          size: parsed.size,
+          format: parsed.format,
+          chars: parsed.text.length,
+        });
+        // Separate uploaded files with a header so the LLM can see file boundaries
+        appendText += `\n\n--- ${parsed.name} ---\n\n${parsed.text}`;
+      } catch (err) {
+        failures.push(`${file.name}: ${err instanceof Error ? err.message : "parse failed"}`);
+      }
+    }
+
+    if (appendText) {
+      setRawInput((prev) => (prev.trim() ? prev + appendText : appendText.trimStart()));
+    }
+    if (successes.length > 0) {
+      setUploadedFiles((prev) => [...prev, ...successes]);
+      toast.success(`Imported ${successes.length} file${successes.length === 1 ? "" : "s"}`);
+    }
+    if (failures.length > 0) {
+      toast.error(`Failed: ${failures.join("; ")}`);
+    }
+
+    // Clear the input so the same file can be re-selected if needed
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    setUploading(false);
+  };
+
+  const removeUploadedFile = (index: number) => {
+    setUploadedFiles((prev) => prev.filter((_, i) => i !== index));
+    toast.info("Note: file's content is still in the textarea — edit it manually if you want to remove it.");
+  };
 
   const handleGenerate = () => {
     if (selectedType !== "story" && rawInput.trim().length < 100) {
@@ -175,66 +233,127 @@ const Builder = () => {
           </Card>
         )}
 
-        {selectedType !== "story" && (
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                {selectedType === "feature" ? "3" : "2"}. Paste raw requirements data
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {selectedType === "feature" ? "3" : "2"}. Import Requirements
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {selectedType === "story" && (
+              <p className="text-sm text-muted-foreground">
+                Optional for Story mode — you can continue without input and use the Story Builder's structured form, or paste/upload context to carry forward.
+              </p>
+            )}
+
+            {/* Upload section */}
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Upload documents</Label>
+              <div className="flex items-center gap-2">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={SUPPORTED_EXTENSIONS}
+                  multiple
+                  onChange={handleFileSelect}
+                  className="hidden"
+                  id="file-upload"
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                >
+                  {uploading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Parsing...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="mr-2 h-4 w-4" />
+                      Choose files
+                    </>
+                  )}
+                </Button>
+                <span className="text-xs text-muted-foreground">
+                  Supported: .docx, .md, .txt (multiple files OK)
+                </span>
+              </div>
+
+              {uploadedFiles.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {uploadedFiles.map((f, i) => (
+                    <Badge key={i} variant="secondary" className="gap-1 pr-1">
+                      <FileText className="h-3 w-3" />
+                      <span className="font-mono text-xs">{f.name}</span>
+                      <span className="text-muted-foreground">
+                        ({f.chars.toLocaleString()} chars)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeUploadedFile(i)}
+                        className="ml-1 hover:bg-muted rounded"
+                        aria-label={`Remove ${f.name}`}
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* OR divider */}
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">and / or</span>
+              </div>
+            </div>
+
+            {/* Paste section */}
+            <div className="space-y-2">
+              <Label htmlFor="raw-input" className="text-sm font-medium">
+                Paste raw requirements
+              </Label>
               <Textarea
+                id="raw-input"
                 placeholder={
                   selectedType === "epic"
                     ? "Paste the full Epic Ring Decision Brief (markdown, plain text, or copied from docx)..."
-                    : "Paste the requirements that make up this feature — REQ IDs, descriptions, must/nice tags if known..."
+                    : selectedType === "feature"
+                      ? "Paste the requirements that make up this feature — REQ IDs, descriptions, must/nice tags if known..."
+                      : "(Optional) Paste raw context to carry forward as project context..."
                 }
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
-                className="min-h-[200px] font-mono text-sm"
+                className="min-h-[160px] font-mono text-sm"
               />
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">
-                  {rawInput.length.toLocaleString()} chars
-                  {minChars > 0 && rawInput.length < minChars && (
-                    <span className="ml-2 text-amber-600">
-                      (need at least {minChars})
-                    </span>
-                  )}
-                </span>
-                <Button onClick={handleGenerate} disabled={!canGenerate}>
-                  Generate {selectedType === "epic" ? "Epic" : "Feature"}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+            </div>
 
-        {selectedType === "story" && (
-          <Card>
-            <CardHeader>
-              <CardTitle>2. Continue to Story Builder</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">
-                Story generation lives in the existing Story Builder. You can paste raw context below to carry it forward as project context, or just continue and use the structured role/goal/benefit form there.
-              </p>
-              <Textarea
-                placeholder="(Optional) Paste raw context to carry forward as project context..."
-                value={rawInput}
-                onChange={(e) => setRawInput(e.target.value)}
-                className="min-h-[120px] font-mono text-sm"
-              />
-              <div className="flex justify-end">
-                <Button onClick={handleGenerate}>
-                  Continue to Story Builder
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+            <div className="flex items-center justify-between pt-2">
+              <span className="text-sm text-muted-foreground">
+                {rawInput.length.toLocaleString()} chars total
+                {minChars > 0 && rawInput.length < minChars && (
+                  <span className="ml-2 text-amber-600">
+                    (need at least {minChars})
+                  </span>
+                )}
+              </span>
+              <Button onClick={handleGenerate} disabled={!canGenerate}>
+                {selectedType === "story"
+                  ? "Continue to Story Builder"
+                  : `Generate ${selectedType === "epic" ? "Epic" : "Feature"}`}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </AppLayout>
   );
