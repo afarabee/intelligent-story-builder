@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -360,7 +361,9 @@ const shapeBadgeColor = (shape: DecomposeRawResult["epic"]["shape"]) => {
 // ============================================================================
 
 const EpicBuilder = () => {
-  const [briefText, setBriefText] = useState("");
+  const location = useLocation();
+  const navState = (location.state ?? {}) as { input?: string };
+  const [briefText, setBriefText] = useState(navState.input ?? "");
   const [loading, setLoading] = useState(false);
   const [raw, setRaw] = useState<DecomposeRawResult | null>(null);
 
